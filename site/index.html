@@ -95,6 +95,22 @@
               },
               {
                 "@type": "Question",
+                "name": "Why does it say my JSON is not valid?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The converter reads your text with the browser's JSON parser and shows the parser's message. The usual causes are a trailing comma, single quotes around keys or strings, and comments, none of which JSON allows. Fix the spot the message points to."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I convert JSON to Excel inside Excel?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, in Excel for Microsoft 365 through Power Query: Data › Get Data › From File › From JSON, then expand the records into columns and click Close & Load."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Can I convert Excel back to JSON?",
                 "acceptedAnswer": {
                   "@type": "Answer",
@@ -184,6 +200,52 @@
         <p>
           Going the other way? The <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON converter</a> reads an
           .xlsx, .xls, .ods or .csv file and gives you the rows as a JSON array.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="other-ways">
+        <h2>Other ways to convert JSON to Excel</h2>
+        <p>
+          This page is the quickest route for a file you need once. Excel itself, Python and JavaScript can do the same
+          job, and each fits a different case:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>How</th>
+                <th>Best for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>This converter</td>
+                <td>Paste or upload, then <em>Download .xlsx</em></td>
+                <td>A one-off file, no install, data stays in the browser</td>
+              </tr>
+              <tr>
+                <td>Excel Power Query</td>
+                <td>Data › Get Data › From File › From JSON, then expand the columns</td>
+                <td>A file that comes back with new data, arrays as extra rows</td>
+              </tr>
+              <tr>
+                <td>Python (pandas)</td>
+                <td><code>json_normalize</code>, then <code>to_excel</code> (needs openpyxl)</td>
+                <td>Scripts and scheduled jobs</td>
+              </tr>
+              <tr>
+                <td>JavaScript (SheetJS)</td>
+                <td><code>json_to_sheet</code>, then <code>writeFile</code></td>
+                <td>An export button in your own web app</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Step by step: <a href="/vue3-json-to-excel/blog/how-to-open-json-file-in-excel/">how to open a JSON file in Excel</a> with Power
+          Query, <a href="/vue3-json-to-excel/blog/read-json-file-python/">reading JSON in Python</a> and
+          <a href="/vue3-json-to-excel/blog/json-to-excel-javascript/">JSON to Excel in JavaScript</a>.
         </p>
       </section>
 
@@ -330,6 +392,18 @@ XLSX.writeFile(workbook, 'output.xlsx');</code></pre>
         <p>
           The converter sets none. Large files are limited by your browser's memory. The preview shows the first 50
           rows, and the download has all of them.
+        </p>
+        <h3>Why does it say my JSON is not valid?</h3>
+        <p>
+          The converter reads your text with the browser's JSON parser and shows the parser's message. The usual causes
+          are a trailing comma, single quotes around keys or strings, and comments, none of which JSON allows. Fix the
+          spot the message points to, or see <a href="/vue3-json-to-excel/blog/json-comments/">what to do about comments in JSON</a>.
+        </p>
+        <h3>Can I convert JSON to Excel inside Excel?</h3>
+        <p>
+          Yes, in Excel for Microsoft 365 through Power Query: Data › Get Data › From File › From JSON, then expand the
+          records into columns and click Close &amp; Load. The steps are in
+          <a href="/vue3-json-to-excel/blog/how-to-open-json-file-in-excel/">how to open a JSON file in Excel</a>.
         </p>
         <h3>Can I convert Excel back to JSON?</h3>
         <p>
