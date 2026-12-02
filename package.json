@@ -40,7 +40,7 @@
     "spreadsheet",
     "sheetjs"
   ],
-  "author": "Halit Sever",
+  "author": "Halit Sever (https://www.halit.org)",
   "license": "MIT",
   "files": [
     "dist",
