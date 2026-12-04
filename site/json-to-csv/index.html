@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JSON to CSV Converter Online: Free, Nested JSON, No Upload</title>
+    <meta
+      name="description"
+      content="Convert JSON to CSV online: paste or upload JSON, nested objects become dotted columns, pick a comma, semicolon or tab delimiter and download. Runs in your browser."
+    />
+    <link rel="canonical" href="https://projects.halit.org/vue3-json-to-excel/json-to-csv/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#42b883" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="vue3-json-to-excel" />
+    <meta property="og:title" content="JSON to CSV converter online" />
+    <meta
+      property="og:description"
+      content="Paste JSON, get CSV. Nested objects become dotted columns, the delimiter is yours to pick, and nothing leaves your browser."
+    />
+    <meta property="og:url" content="https://projects.halit.org/vue3-json-to-excel/json-to-csv/" />
+    <meta property="og:image" content="https://projects.halit.org/vue3-json-to-excel/og.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="vue3-json-to-excel: a Vue 3 component that downloads JSON as an Excel file" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "JSON to CSV converter online",
+      "url": "https://projects.halit.org/vue3-json-to-excel/json-to-csv/",
+      "description": "Convert JSON to CSV in the browser: nested objects become dotted columns, with comma, semicolon or tab delimiters. Nothing is uploaded.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "jobTitle": "Developer",
+        "url": "https://halit.org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert JSON to CSV?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste the JSON into the box on this page or upload a .json file. The CSV appears on the right; copy it or download it as a .csv file. Each object becomes one row and its keys become the header."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to nested JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nested objects become dotted columns, so {\"shipping\": {\"city\": \"Berlin\"}} turns into a shipping.city column. Arrays are written into one cell as JSON text, for example [\"keyboard\",\"mouse\"]. The JSON to Excel converter on this site flattens the same way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Excel put everything in one column?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Excel uses the list separator of your region. Where the comma is the decimal separator, as in much of Europe, Excel expects semicolons. Pick Semicolon as the delimiter and download again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are accented letters broken when I open the CSV in Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Excel reads a CSV without a byte order mark in the system code page, not UTF-8. Keep the byte order mark option on and letters such as ü, é or ş open correctly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my JSON uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The page is static and has no backend. Your browser parses the JSON and writes the CSV on your computer."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/vue3-json-to-excel/">
+          <img src="/favicon.svg" width="24" height="24" alt="" />
+          vue3-json-to-excel
+        </a>
+        <nav aria-label="Sections">
+          <a href="/vue3-json-to-excel/">JSON to Excel</a>
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a>
+          <a href="/vue3-json-to-excel/json-to-csv/" aria-current="page">JSON to CSV</a>
+          <a href="/vue3-json-to-excel/blog/">Blog</a>
+          <a href="/vue3-json-to-excel/#vue-3">Vue 3 component</a>
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <h1>JSON to CSV converter online</h1>
+        <p class="lead">
+          Paste JSON or upload a .json file and get CSV you can copy or download. Each object becomes a row, nested
+          objects become dotted columns, and you pick the delimiter. The conversion runs in your browser with SheetJS
+          and nothing is uploaded.
+        </p>
+      </section>
+
+      <section class="wrap" aria-label="Converter">
+        <div id="converter">
+          <noscript><p class="tool-status is-error">The converter needs JavaScript to run.</p></noscript>
+        </div>
+      </section>
+
+      <section class="wrap prose" id="how-it-works">
+        <h2>How JSON becomes CSV</h2>
+        <ul>
+          <li>An array of objects gives one row per object. A single object gives one row.</li>
+          <li>
+            The header is every key in the order it first appears. An object that lacks a key gets an empty cell in
+            that column.
+          </li>
+          <li>
+            Nested objects become dotted columns: <code>shipping.city</code>, <code>shipping.country</code>. Arrays are
+            kept in one cell as JSON text, for example <code>["keyboard","mouse"]</code>.
+          </li>
+          <li>
+            Values that contain the delimiter, a quote or a line break are wrapped in double quotes, so
+            <code>Globex, Inc.</code> stays in one cell.
+          </li>
+          <li><code>true</code> and <code>false</code> are written as <code>TRUE</code> and <code>FALSE</code>, the way Excel shows them.</li>
+          <li>
+            The Tab delimiter downloads a .tsv file. Comma and semicolon download .csv.
+          </li>
+        </ul>
+        <p>
+          CSV has no types, sheets or formatting. If the file is going to someone who will open it in Excel anyway, the
+          <a href="/vue3-json-to-excel/">JSON to Excel converter</a> keeps numbers as numbers and needs no delimiter
+          choice. The <a href="/vue3-json-to-excel/blog/convert-json-to-csv/">JSON to CSV guide</a> compares the two and
+          shows how to do the conversion with jq. To go the other way, the
+          <a href="/vue3-json-to-excel/blog/csv-to-json/">CSV to JSON guide</a> covers it.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="javascript">
+        <h2>JSON to CSV in JavaScript</h2>
+        <p>This page is a thin wrapper around two SheetJS calls. In Node.js or the browser:</p>
+        <pre><code>import * as XLSX from 'xlsx';
+import { toRows } from 'vue3-json-to-excel';
+
+const sheet = XLSX.utils.json_to_sheet(toRows(data));
+const csv = XLSX.utils.sheet_to_csv(sheet, { FS: ';' });</code></pre>
+        <p>
+          <code>toRows</code> is exported by the vue3-json-to-excel package and does the nested-key flattening. Leave it
+          out if your data is already flat. <code>FS</code> sets the field separator and defaults to a comma.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="faq">
+        <h2>FAQ</h2>
+        <h3>How do I convert JSON to CSV?</h3>
+        <p>Paste the JSON into the box on this page or upload a .json file. The CSV appears on the right; copy it or download it as a .csv file. Each object becomes one row and its keys become the header.</p>
+        <h3>What happens to nested JSON?</h3>
+        <p>Nested objects become dotted columns, so <code>{"shipping": {"city": "Berlin"}}</code> turns into a <code>shipping.city</code> column. Arrays are written into one cell as JSON text, for example <code>["keyboard","mouse"]</code>. The <a href="/vue3-json-to-excel/">JSON to Excel converter</a> on this site flattens the same way.</p>
+        <h3>Why does Excel put everything in one column?</h3>
+        <p>Excel uses the list separator of your region. Where the comma is the decimal separator, as in much of Europe, Excel expects semicolons. Pick Semicolon as the delimiter and download again.</p>
+        <h3>Why are accented letters broken when I open the CSV in Excel?</h3>
+        <p>Excel reads a CSV without a byte order mark in the system code page, not UTF-8. Keep the byte order mark option on and letters such as ü, é or ş open correctly.</p>
+        <h3>Is my JSON uploaded?</h3>
+        <p>No. The page is static and has no backend. Your browser parses the JSON and writes the CSV on your computer.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>
+          <a href="/vue3-json-to-excel/">JSON to Excel</a> ·
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a> ·
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a> ·
+          <a href="/vue3-json-to-excel/blog/">Blog</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a> ·
+          <a href="https://www.npmjs.com/package/vue3-json-to-excel">npm</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel/blob/main/LICENSE">MIT License</a>
+        </p>
+        <p>Made by <a href="https://halit.org">Halit Sever</a>. CSV is written by <a href="https://sheetjs.com">SheetJS</a>.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/json-to-csv.js"></script>
+  </body>
+</html>
