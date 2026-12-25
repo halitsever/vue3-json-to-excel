@@ -6,7 +6,7 @@
     <title>JSON to Excel Converter Online: Free .xlsx Download</title>
     <meta
       name="description"
-      content="Free JSON to Excel converter online: paste or upload a JSON file, preview the table and download an .xlsx sheet. Nested JSON works. Nothing is uploaded."
+      content="Free JSON to Excel converter online. Nested lists become rows on their own sheets, GSTR-1 files included. Download .xlsx, nothing is uploaded."
     />
     <link rel="canonical" href="https://projects.halit.org/vue3-json-to-excel/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -36,8 +36,12 @@
             "url": "https://projects.halit.org/vue3-json-to-excel/",
             "description": "Convert JSON to an Excel .xlsx file in the browser. Nothing is uploaded.",
             "inLanguage": "en",
-            "about": { "@id": "#source" },
-            "author": { "@id": "#author" }
+            "about": {
+              "@id": "#source"
+            },
+            "author": {
+              "@id": "#author"
+            }
           },
           {
             "@type": "SoftwareSourceCode",
@@ -48,7 +52,9 @@
             "programmingLanguage": "JavaScript",
             "runtimePlatform": "Vue 3",
             "license": "https://opensource.org/licenses/MIT",
-            "author": { "@id": "#author" }
+            "author": {
+              "@id": "#author"
+            }
           },
           {
             "@type": "FAQPage",
@@ -82,7 +88,23 @@
                 "name": "Which JSON can I convert to Excel?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "An array of objects, which gives one row per object, or a single object, which gives one row. Nested objects become dotted columns such as shipping.city, and arrays inside an object are written to one cell as JSON text."
+                  "text": "An array of objects, which gives one row per object, or a single object. Nested objects become dotted columns such as shipping.city. A list of objects inside your JSON can become rows of its own, and a list of plain values is written to one cell as JSON text."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I convert GSTR-1 JSON to Excel?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Upload the .json file, or a .zip with one .json inside. Every part of the return, such as b2b, b2cs and hsn, gets its own sheet with one row per tax line and readable column names. The file stays in your browser."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why is my whole JSON on one row?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your file is one object with the list inside it. Tick \"One row per list item, each list on its own sheet\" above the table, and every item in the list gets its own row."
                 }
               },
               {
@@ -130,7 +152,7 @@
                 "name": "Does the component work with Vue 2?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. It is written for Vue 3 and lists vue ^3.0.5 as its peer dependency."
+                  "text": "No. It is written for Vue 3 and lists vue ^3.2.0 as its peer dependency."
                 }
               }
             ]
@@ -172,10 +194,10 @@
       <section class="hero wrap">
         <h1>JSON to Excel converter online</h1>
         <p class="lead">
-          Paste JSON or upload a .json file, check the table, then download it as an Excel (.xlsx) file. Nested
-          objects get their own columns. The conversion runs in your browser, so your data never leaves your
-          computer. The download button on this page is <a href="#vue-3">vue3-json-to-excel</a>, a Vue 3 component
-          you can add to your own app.
+          Paste JSON or upload a .json or .zip file, check the table, then download it as an Excel (.xlsx) file.
+          Nested objects get their own columns, and nested lists can become rows on their own sheets. The conversion
+          runs in your browser, so your data never leaves your computer. The page is built around <a
+          href="#vue-3">vue3-json-to-excel</a>, a Vue 3 component for your own app.
         </p>
       </section>
 
@@ -194,13 +216,82 @@
             Nested objects are flattened into dotted column names, so <code>{"shipping": {"city": "Berlin"}}</code>
             lands in a <code>shipping.city</code> column.
           </li>
-          <li>Arrays inside an object are written to one cell as JSON text, for example <code>["keyboard","mouse"]</code>.</li>
+          <li>
+            A list of objects can become rows: one row per item, with the fields around it repeated on each row. The
+            option appears above the table when your JSON has such a list, and starts on when the file is one object
+            with lists inside, like <code>{"total": 2, "data": [...]}</code>.
+          </li>
+          <li>Two lists side by side go to two sheets, so unrelated rows never end up on one line.</li>
+          <li>A list of plain values stays in one cell as JSON text, for example <code>["keyboard","mouse"]</code>.</li>
           <li>Numbers and booleans keep their type in Excel. <code>null</code> leaves the cell empty.</li>
           <li>Top-level values that are not objects go into a column named <code>value</code>.</li>
         </ul>
         <p>
           Going the other way? The <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON converter</a> reads an
           .xlsx, .xls, .ods or .csv file and gives you the rows as a JSON array.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="gst-json">
+        <h2>GST JSON to Excel: opening a GSTR-1 file</h2>
+        <p>
+          A GSTR-1 file from India's GST portal keeps its lines three levels deep: the customer, then the invoices, then
+          the tax lines. Upload the .json file, or the .zip if it holds a single .json, and each part of the return gets
+          its own sheet with one row per tax line. Press <em>GST sample</em> above to see it with made-up invoices.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sheet</th>
+                <th>What is in it</th>
+                <th>One row is</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>b2b</code></td>
+                <td>Invoices to registered customers</td>
+                <td>One tax rate on one invoice</td>
+              </tr>
+              <tr>
+                <td><code>b2cl</code></td>
+                <td>Large interstate invoices to unregistered customers</td>
+                <td>One tax rate on one invoice</td>
+              </tr>
+              <tr>
+                <td><code>b2cs</code></td>
+                <td>Other sales to unregistered customers</td>
+                <td>A total per place of supply and rate</td>
+              </tr>
+              <tr>
+                <td><code>cdnr</code></td>
+                <td>Credit and debit notes to registered customers</td>
+                <td>One tax rate on one note</td>
+              </tr>
+              <tr>
+                <td><code>exp</code></td>
+                <td>Exports</td>
+                <td>One tax rate on one invoice</td>
+              </tr>
+              <tr>
+                <td><code>Info</code></td>
+                <td>Your GSTIN, the return period and other single values</td>
+                <td>The whole return</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Short field names are replaced with readable ones: <code>ctin</code> becomes Customer GSTIN,
+          <code>txval</code> Taxable value, <code>iamt</code> IGST, <code>camt</code> CGST and <code>samt</code> SGST.
+          Fields without a known name keep the one in the file, and you can switch the names off. Any other GST file is
+          opened as plain JSON, with its own field names.
+        </p>
+        <p class="note">
+          An invoice with two tax rates takes two rows, and its total value is on both. Add up the taxable value and tax
+          columns, not the invoice total. The Excel file is for reading and checking. It is not a file you can upload to
+          the GST portal.
         </p>
       </section>
 
@@ -228,7 +319,7 @@
               <tr>
                 <td>Excel Power Query</td>
                 <td>Data › Get Data › From File › From JSON, then expand the columns</td>
-                <td>A file that comes back with new data, arrays as extra rows</td>
+                <td>A file that comes back with new data</td>
               </tr>
               <tr>
                 <td>Python (pandas)</td>
@@ -253,8 +344,9 @@
       <section class="wrap prose" id="vue-3">
         <h2>Vue 3 JSON to Excel: use the component in your app</h2>
         <p>
-          The converter above is a thin page around one component. In your own Vue 3 app it renders a link, and a
-          click builds the workbook with SheetJS and starts the download. There is no server involved.
+          The converter above uses this component for its single-sheet downloads. In your own Vue 3 app it renders a link, and a
+          click builds the workbook with SheetJS and starts the download. There is no server involved. Lists as rows on
+          separate sheets are a feature of this page, not of the component.
         </p>
         <p>Install it:</p>
         <pre><code>npm i vue3-json-to-excel</code></pre>
@@ -385,9 +477,20 @@ XLSX.writeFile(workbook, 'output.xlsx');</code></pre>
         </p>
         <h3>Which JSON can I convert to Excel?</h3>
         <p>
-          An array of objects, which gives one row per object, or a single object, which gives one row. Nested objects
-          become dotted columns such as <code>shipping.city</code>, and arrays inside an object are written to one
-          cell as JSON text. See <a href="#how-it-works">how JSON becomes a spreadsheet</a>.
+          An array of objects, which gives one row per object, or a single object. Nested objects become dotted columns
+          such as <code>shipping.city</code>. A list of objects inside your JSON can become rows of its own, and a list of
+          plain values is written to one cell as JSON text. See <a href="#how-it-works">how JSON becomes a spreadsheet</a>.
+        </p>
+        <h3>Can I convert GSTR-1 JSON to Excel?</h3>
+        <p>
+          Yes. Upload the .json file, or a .zip with one .json inside. Every part of the return, such as b2b, b2cs and
+          hsn, gets its own sheet with one row per tax line and readable column names. The file stays in your browser. See
+          <a href="#gst-json">opening a GSTR-1 file</a>.
+        </p>
+        <h3>Why is my whole JSON on one row?</h3>
+        <p>
+          Your file is one object with the list inside it. Tick <em>One row per list item, each list on its own
+          sheet</em> above the table, and every item in the list gets its own row.
         </p>
         <h3>Is there a size limit?</h3>
         <p>
@@ -414,7 +517,7 @@ XLSX.writeFile(workbook, 'output.xlsx');</code></pre>
         <h3>Can I open the file in Google Sheets or LibreOffice?</h3>
         <p>Yes. The download is an .xlsx file in Excel format, a standard workbook that Excel, LibreOffice Calc and Google Sheets all open.</p>
         <h3>Does the component work with Vue 2?</h3>
-        <p>No. It is written for Vue 3 and lists <code>vue ^3.0.5</code> as its peer dependency.</p>
+        <p>No. It is written for Vue 3 and lists <code>vue ^3.2.0</code> as its peer dependency.</p>
       </section>
     </main>
 

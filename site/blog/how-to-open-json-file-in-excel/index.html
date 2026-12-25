@@ -31,7 +31,7 @@
       "url": "https://projects.halit.org/vue3-json-to-excel/blog/how-to-open-json-file-in-excel/",
       "mainEntityOfPage": "https://projects.halit.org/vue3-json-to-excel/blog/how-to-open-json-file-in-excel/",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-26",
       "inLanguage": "en",
       "image": "https://projects.halit.org/vue3-json-to-excel/og.png",
       "keywords": "how to open json file in excel",
@@ -148,16 +148,17 @@
           </p>
           <ol>
             <li>Upload the .json file or paste its contents.</li>
-            <li>Check the preview table. Each object in the array is one row.</li>
+            <li>Check the preview table. Each object in the array is one row. If your file is one object with a list inside, the list becomes the rows.</li>
             <li>Click <strong>Download .xlsx</strong> and open the file in Excel, LibreOffice Calc or Google Sheets.</li>
           </ol>
           <p>
             Nested objects become dotted columns, so <code>{"shipping": {"city": "Berlin"}}</code> lands in a
-            <code>shipping.city</code> column. Arrays inside an object go into one cell as JSON text, for example
+            <code>shipping.city</code> column. A list of plain values goes into one cell as JSON text, for example
             <code>["keyboard","mouse"]</code>. The file is built in your browser and is not uploaded anywhere.
           </p>
           <p>
-            If you need one row per array item instead, Power Query's <em>Expand to New Rows</em> is the better fit. The
+            Lists of objects can become rows too: tick <em>One row per list item</em> above the table, and each list gets its own
+            sheet. In Power Query the same step is called <em>Expand to New Rows</em>. The
             <a href="/vue3-json-to-excel/blog/nested-json-to-excel/">nested JSON guide</a> compares both layouts.
           </p>
         </section>
@@ -166,7 +167,7 @@
           <h2>Which one to use</h2>
           <ul>
             <li><strong>Power Query</strong> when the same JSON file comes back with new data and you want to refresh.</li>
-            <li><strong>Power Query</strong> when arrays should become extra rows.</li>
+            <li><strong>The converter</strong> when the file has several lists and each one should be a sheet, as in a GSTR-1 file.</li>
             <li><strong>The converter</strong> for a one-off look at a file, or when your Excel has no From JSON entry.</li>
             <li><strong>The converter</strong> when the data should not pass through any online service: it runs locally in the page.</li>
           </ul>

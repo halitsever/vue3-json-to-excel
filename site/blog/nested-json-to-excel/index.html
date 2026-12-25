@@ -31,7 +31,7 @@
       "url": "https://projects.halit.org/vue3-json-to-excel/blog/nested-json-to-excel/",
       "mainEntityOfPage": "https://projects.halit.org/vue3-json-to-excel/blog/nested-json-to-excel/",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-26",
       "inLanguage": "en",
       "image": "https://projects.halit.org/vue3-json-to-excel/og.png",
       "keywords": "nested json to excel",
@@ -141,14 +141,15 @@ order | shipping.city | shipping.country
           <p>Arrays are harder because their length changes from record to record. There are two reasonable layouts.</p>
           <h3>Keep the array in one cell</h3>
           <p>
-            The converter writes the array as JSON text, so <code>["keyboard","mouse"]</code> sits in the
+            The converter writes an array of plain values as JSON text, so <code>["keyboard","mouse"]</code> sits in the
             <code>items</code> cell. You keep one row per record and lose nothing, but you cannot filter on a single item
             in Excel.
           </p>
           <h3>One row per array item</h3>
           <p>
-            Repeat the parent fields on every row, once per item. Power Query's <em>Expand to New Rows</em> does this in
-            Excel. In JavaScript you can do it before converting:
+            Repeat the parent fields on every row, once per item. For a list of objects, the
+            <a href="/vue3-json-to-excel/">JSON to Excel converter</a> does this when you tick <em>One row per list item</em>.
+            Power Query's <em>Expand to New Rows</em> does it in Excel. In JavaScript you can do it before converting:
           </p>
           <pre><code>const rows = orders.flatMap(({ items, ...order }) =&gt;
   items.length ? items.map((item) =&gt; ({ ...order, item })) : [{ ...order, item: null }]

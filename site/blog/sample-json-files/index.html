@@ -31,7 +31,7 @@
       "url": "https://projects.halit.org/vue3-json-to-excel/blog/sample-json-files/",
       "mainEntityOfPage": "https://projects.halit.org/vue3-json-to-excel/blog/sample-json-files/",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-26",
       "inLanguage": "en",
       "image": "https://projects.halit.org/vue3-json-to-excel/og.png",
       "keywords": "sample json file",
@@ -177,10 +177,10 @@
   ]
 }</code></pre>
           <p>
-            This one is a trap. The top level is an object, so the converter treats the whole file as one record: 1 row,
-            4 columns, with all products squeezed into the <code>data</code> cell as JSON text. To get one row per
-            product, paste only the array that follows <code>"data":</code>. That gives 3 rows and 5 columns. Power Query
-            in Excel has the same issue and solves it by drilling into the <code>data</code> list.
+            This one is a trap. The top level is an object, so a tool that expects a list sees one record: 1 row, 4
+            columns, with all products squeezed into the <code>data</code> cell. The converter spots the list and gives
+            <code>data</code> a sheet of its own, with 3 rows and 5 columns, and puts the other fields on a second sheet.
+            Power Query in Excel gets there by drilling into the <code>data</code> list.
           </p>
         </section>
 
