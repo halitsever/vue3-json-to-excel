@@ -348,6 +348,27 @@ td {
   }
 }
 
+.tool-actions {
+  flex-wrap: wrap;
+}
+.tool-lists {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.tool-sheets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.tool-sheets [aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--code-bg);
+  font-weight: 650;
+}
+
 /* excel to json tool */
 .dropzone {
   display: flex;

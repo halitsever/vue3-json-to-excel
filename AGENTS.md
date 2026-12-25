@@ -18,6 +18,7 @@ vue3-json-to-excel is a small npm package: one Vue 3 component that Vue apps use
 - Pushing a `v*` tag runs `.github/workflows/release.yml`, which publishes to npm through trusted publishing (OIDC, no token). The tag must match `version` in `package.json`, and `prepublishOnly` runs the tests.
 - A push to `main` runs CI and `.github/workflows/pages.yml`, which deploys `site-dist/` to GitHub Pages. Nothing is published to npm.
 - The site's preview table uses the package's `toRows()` export, so the preview and the download always flatten JSON the same way.
+- `site/json-tables.mjs` turns nested lists into rows and sheets for the converter page only. The npm component does not have this, so say so when you document it.
 - Every `index.html` under `site/` is a page: `vite.site.config.mjs` collects them as build inputs. Add a new page to `site/public/sitemap.xml` and link it from the others. `site/excel-to-json/` reads spreadsheets with SheetJS directly, not through the component.
 - The package ships `dist/` and `types/`. `dist/` is ignored by git. `types/index.d.ts` is written by hand, so update it when props or exports change.
 - `src/LICENSE` (2021) and the root `LICENSE` (2022) differ.
