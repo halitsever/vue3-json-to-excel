@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JSONL Viewer Online: Open, Check and Convert .jsonl Files</title>
+    <meta
+      name="description"
+      content="Open a .jsonl or .ndjson file in your browser. See each record, find broken lines, search, and save as Excel, CSV or JSON. Free, and nothing is uploaded."
+    />
+    <link rel="canonical" href="https://projects.halit.org/vue3-json-to-excel/jsonl-viewer/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#42b883" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="vue3-json-to-excel" />
+    <meta property="og:title" content="JSONL viewer online" />
+    <meta
+      property="og:description"
+      content="Open a .jsonl or .ndjson file in your browser. See each record, find broken lines, search, and save as Excel, CSV or JSON. Free, and nothing is uploaded."
+    />
+    <meta property="og:url" content="https://projects.halit.org/vue3-json-to-excel/jsonl-viewer/" />
+    <meta property="og:image" content="https://projects.halit.org/vue3-json-to-excel/og.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="vue3-json-to-excel: a Vue 3 component that downloads JSON as an Excel file" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "JSONL viewer online",
+      "url": "https://projects.halit.org/vue3-json-to-excel/jsonl-viewer/",
+      "description": "Open a .jsonl or .ndjson file in your browser. See each record, find broken lines, search, and save as Excel, CSV or JSON. Free, and nothing is uploaded.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "jobTitle": "Developer",
+        "url": "https://halit.org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I open a JSONL file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose Open a file on this page, or drop the file on the box. Each record is shown with its line number. A .jsonl file is plain text, so any text editor opens it too, but every record is then one long line."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert JSONL to Excel or CSV?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open the file here and choose Excel or CSV under the records. Each line becomes a row, and nested objects become columns such as user.name."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a size limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The page sets none. A file has to fit into your browser's memory. We opened a 90 MB file with 400,000 records in Chrome on a Mac."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my file uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The page has no server behind it. Your browser reads the file on your computer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is NDJSON the same as JSONL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for this page. Both have one JSON value per line, and .ndjson files open the same way."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/vue3-json-to-excel/">
+          <img src="/favicon.svg" width="24" height="24" alt="" />
+          vue3-json-to-excel
+        </a>
+        <nav aria-label="Sections">
+          <a href="/vue3-json-to-excel/">JSON to Excel</a>
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a>
+          <a href="/vue3-json-to-excel/jsonl-viewer/" aria-current="page">JSONL viewer</a>
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a>
+          <a href="/vue3-json-to-excel/blog/">Blog</a>
+          <a href="/vue3-json-to-excel/#vue-3">Vue 3 component</a>
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <h1>JSONL viewer: open, check and convert .jsonl files</h1>
+        <p class="lead">
+          Open a .jsonl or .ndjson file to read its records one by one. Broken lines are listed with their number and
+          the reason. Search, then save the result as Excel, CSV, JSON or JSONL.
+        </p>
+      </section>
+
+      <section class="wrap" aria-label="JSONL viewer">
+        <div id="viewer">
+          <noscript><p class="tool-status is-error">The viewer needs JavaScript to run.</p></noscript>
+        </div>
+      </section>
+
+      <section class="wrap prose" id="errors">
+        <h2>What the errors mean</h2>
+        <p>Each line has to be valid JSON on its own. These are the mistakes the viewer names:</p>
+        <ul>
+          <li><strong>A comma at the end of the line.</strong> It belongs between items of a JSON array, not between lines.</li>
+          <li><strong>One record over several lines.</strong> The file was saved in a readable layout. If the whole file is one JSON array, the viewer opens it anyway and can save it as JSONL.</li>
+          <li><strong>Two records on one line.</strong> A program wrote them without a line break.</li>
+          <li><strong>Single quotes, None or True.</strong> A Python dict was printed as text. Write it with <code>json.dumps</code>.</li>
+          <li><strong>The line ends too early.</strong> Often it is the last line of a download or a log that was cut off. The lines before it are still good.</li>
+        </ul>
+        <p>Downloads leave broken lines out, so saving as JSONL gives you a clean copy.</p>
+      </section>
+
+      <section class="wrap prose" id="convert">
+        <h2>Convert JSONL to Excel, CSV or JSON</h2>
+        <p>
+          Every line becomes a row and every key a column. A nested value such as
+          <code>{"user": {"name": "Ada"}}</code> goes to a column called <code>user.name</code>, and lists stay in one
+          cell as JSON text. To export a part of the file, search first: the download then holds the matches only.
+        </p>
+        <p>
+          Excel takes 1,048,576 rows a sheet and 32,767 characters a cell. Records with long texts, such as chat
+          transcripts or training data, can go over the second limit. The viewer tells you how many cells it had to cut.
+          CSV and JSON have no such limit.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="terminal">
+        <h2>For files too big for a browser</h2>
+        <p>On macOS and Linux, look at the first records and count the lines without loading the file:</p>
+        <pre><code>head -n 3 data.jsonl
+wc -l data.jsonl</code></pre>
+        <p>With <a href="https://jqlang.org">jq</a>, print one record in a readable layout, or keep only some of them:</p>
+        <pre><code>sed -n '42p' data.jsonl | jq .
+jq -c 'select(.event == "login")' data.jsonl &gt; logins.jsonl</code></pre>
+        <p>
+          What the format is for, and how it differs from normal JSON, is in
+          <a href="/vue3-json-to-excel/blog/jsonl-vs-json/">what is a JSONL file</a>.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="faq">
+        <h2>FAQ</h2>
+        <h3>How do I open a JSONL file?</h3>
+        <p>Choose Open a file on this page, or drop the file on the box. Each record is shown with its line number. A .jsonl file is plain text, so any text editor opens it too, but every record is then one long line.</p>
+        <h3>How do I convert JSONL to Excel or CSV?</h3>
+        <p>Open the file here and choose Excel or CSV under the records. Each line becomes a row, and nested objects become columns such as user.name.</p>
+        <h3>Is there a size limit?</h3>
+        <p>The page sets none. A file has to fit into your browser's memory. We opened a 90 MB file with 400,000 records in Chrome on a Mac.</p>
+        <h3>Is my file uploaded?</h3>
+        <p>No. The page has no server behind it. Your browser reads the file on your computer.</p>
+        <h3>Is NDJSON the same as JSONL?</h3>
+        <p>Yes, for this page. Both have one JSON value per line, and .ndjson files open the same way.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>
+          <a href="/vue3-json-to-excel/">JSON to Excel</a> ·
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a> ·
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a> ·
+          <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a> ·
+          <a href="/vue3-json-to-excel/blog/">Blog</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a> ·
+          <a href="https://www.npmjs.com/package/vue3-json-to-excel">npm</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel/blob/main/LICENSE">MIT License</a>
+        </p>
+        <p>Made by <a href="https://halit.org">Halit Sever</a>. Excel and CSV files are written by <a href="https://sheetjs.com">SheetJS</a>.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/jsonl-viewer.js"></script>
+  </body>
+</html>

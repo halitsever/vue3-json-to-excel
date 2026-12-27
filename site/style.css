@@ -468,3 +468,151 @@ td {
 article .prose {
   margin-top: 32px;
 }
+
+/* JSONL viewer */
+.tool.jsonl {
+  display: block;
+}
+.jsonl.dragging {
+  border-color: var(--green);
+}
+.jsonl textarea {
+  min-height: 150px;
+  height: 150px;
+}
+.jsonl-file {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.jsonl-errors {
+  margin: 0 0 16px;
+}
+.jsonl-errors summary {
+  color: var(--error);
+  font-weight: 650;
+  cursor: pointer;
+}
+.jsonl-errors ul {
+  max-height: 260px;
+  margin: 8px 0;
+  padding-left: 20px;
+  overflow-y: auto;
+}
+.jsonl-errors code,
+.jsonl-errors small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.jsonl-errors code {
+  margin: 4px 0;
+  font-size: 13.5px;
+}
+.jsonl-errors small {
+  color: var(--muted);
+}
+.jsonl .tool-status {
+  margin: 14px 0;
+}
+.jsonl-controls,
+.jsonl-pager,
+.jsonl-save {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+}
+.jsonl-controls {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.jsonl-search {
+  display: flex;
+  flex: 1 1 220px;
+  gap: 10px;
+  align-items: center;
+  max-width: 420px;
+}
+.jsonl-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.jsonl-view {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.jsonl-view label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 40px;
+}
+.jsonl-records {
+  max-height: 560px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  list-style: none;
+}
+.jsonl-records li {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.jsonl-records li:last-child {
+  border-bottom: 0;
+}
+.jsonl-records span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.jsonl-records pre {
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 13.5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.jsonl-table {
+  max-height: 560px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.jsonl-table table {
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.jsonl-table th,
+.jsonl-table td {
+  max-width: 320px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.jsonl-table th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  white-space: nowrap;
+}
+.jsonl-pager {
+  margin: 12px 0;
+  color: var(--muted);
+}
