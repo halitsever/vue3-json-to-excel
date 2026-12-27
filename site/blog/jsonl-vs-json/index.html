@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JSONL vs JSON: What a .jsonl File Is and When to Use It</title>
+    <meta name="description" content="A JSONL file has one JSON value per line. How it differs from JSON, when to use which, how to open and convert it, and what we measured on a 90 MB file." />
+    <link rel="canonical" href="https://projects.halit.org/vue3-json-to-excel/blog/jsonl-vs-json/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#42b883" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="vue3-json-to-excel" />
+    <meta property="og:title" content="What is a JSONL file? JSONL vs JSON explained" />
+    <meta property="og:description" content="A JSONL file has one JSON value per line. How it differs from JSON, when to use which, how to open and convert it, and what we measured on a 90 MB file." />
+    <meta property="og:url" content="https://projects.halit.org/vue3-json-to-excel/blog/jsonl-vs-json/" />
+    <meta property="og:image" content="https://projects.halit.org/vue3-json-to-excel/og.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="vue3-json-to-excel: a Vue 3 component that downloads JSON as an Excel file" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "What is a JSONL file? JSONL vs JSON explained",
+      "description": "A JSONL file has one JSON value per line. How it differs from JSON, when to use which, how to open and convert it, and what we measured on a 90 MB file.",
+      "url": "https://projects.halit.org/vue3-json-to-excel/blog/jsonl-vs-json/",
+      "mainEntityOfPage": "https://projects.halit.org/vue3-json-to-excel/blog/jsonl-vs-json/",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "inLanguage": "en",
+      "image": "https://projects.halit.org/vue3-json-to-excel/og.png",
+      "keywords": "jsonl vs json",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "jobTitle": "Developer",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "jobTitle": "Developer",
+        "url": "https://halit.org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "JSON to Excel",
+          "item": "https://projects.halit.org/vue3-json-to-excel/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/vue3-json-to-excel/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What is a JSONL file? JSONL vs JSON explained",
+          "item": "https://projects.halit.org/vue3-json-to-excel/blog/jsonl-vs-json/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does JSONL stand for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JSON Lines. Each line of the file is one complete JSON value, usually an object."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I rename a .jsonl file to .json?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A JSON parser stops at the second line, because a JSON file holds a single value. Convert it, for example with jq -s . data.jsonl > data.json."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between NDJSON and JSONL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two names for the same idea, one JSON value per line. Files from either usually work with tools for the other."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a JSONL file have a header or comments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every line is a value, and JSON has no comments. Put notes into a field of the record or into a separate file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can JSONL records have different keys?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Each line stands alone, so a record can have more or fewer keys than the one before. A table made from the file gets empty cells there."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/vue3-json-to-excel/">
+          <img src="/favicon.svg" width="24" height="24" alt="" />
+          vue3-json-to-excel
+        </a>
+        <nav aria-label="Sections">
+          <a href="/vue3-json-to-excel/">JSON to Excel</a>
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a>
+          <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a>
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a>
+          <a href="/vue3-json-to-excel/blog/">Blog</a>
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <article>
+        <header class="hero wrap">
+          <p class="crumbs"><a href="/vue3-json-to-excel/">Home</a> › <a href="/vue3-json-to-excel/blog/">Blog</a></p>
+          <h1>What is a JSONL file? JSONL vs JSON explained</h1>
+          <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-12-27">27 December 2026</time></p>
+          <p class="lead">JSONL, short for JSON Lines, is a text file with one complete JSON value on every line. A JSON file holds one value in total. That small difference lets a program read, add and repair records one at a time.</p>
+        </header>
+
+        <section class="wrap prose">
+          <h2>The same data in both formats</h2>
+          <p>As JSON, two records sit inside one array:</p>
+          <pre><code>[
+  {"id": 1, "city": "Berlin"},
+  {"id": 2, "city": "Lyon"}
+]</code></pre>
+          <p>As JSONL, there are no brackets around them and no commas between them:</p>
+          <pre><code>{"id": 1, "city": "Berlin"}
+{"id": 2, "city": "Lyon"}</code></pre>
+          <p>To look into a file you have, open it in the <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a>. It shows each record in a readable layout and lists broken lines.</p>
+        </section>
+
+        <section class="wrap prose">
+          <h2>JSONL vs JSON</h2>
+          <table>
+            <thead><tr><th></th><th>JSON</th><th>JSONL</th></tr></thead>
+            <tbody>
+              <tr><td>Contents</td><td>One value</td><td>One value per line</td></tr>
+              <tr><td>Line breaks</td><td>Anywhere between parts</td><td>Only between records</td></tr>
+              <tr><td>Add a record</td><td>Rewrite the end of the file</td><td>Write one more line</td></tr>
+              <tr><td>File cut off</td><td>Nothing can be read</td><td>All full lines can be read</td></tr>
+              <tr><td>Easy to edit by hand</td><td>Yes</td><td>Less so, records are long lines</td></tr>
+              <tr><td>Usual ending</td><td><code>.json</code></td><td><code>.jsonl</code> or <code>.ndjson</code></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wrap prose">
+          <h2>What the difference costs: a test with 90 MB</h2>
+          <p>We wrote the same 400,000 records to both formats and added up one number from each record with Python 3.9 on a Mac.</p>
+          <table>
+            <thead><tr><th></th><th>JSON</th><th>JSONL</th></tr></thead>
+            <tbody>
+              <tr><td>File size</td><td>90.3 MB</td><td>89.9 MB</td></tr>
+              <tr><td>Memory used</td><td>649 MB</td><td>9 MB</td></tr>
+              <tr><td>After cutting the file at 30 MB</td><td>Error, no record read</td><td>133,776 records read, 1 broken line</td></tr>
+            </tbody>
+          </table>
+          <p>The size is the same. The memory is not: <code>json.load</code> builds the whole list first, while a loop over lines holds one record at a time.</p>
+        </section>
+
+        <section class="wrap prose">
+          <h2>When to use which</h2>
+          <p><strong>JSONL</strong> fits records that pile up or get processed one by one:</p>
+          <ul>
+            <li>Logs and events. Each one is added at the end.</li>
+            <li>Training and test data for language models. Fine-tuning uploads often ask for <code>.jsonl</code>.</li>
+            <li>Chat histories of coding tools. Claude Code keeps each session as a <code>.jsonl</code> file under <code>~/.claude/projects</code>.</li>
+            <li>Large exports that go into a database.</li>
+          </ul>
+          <p><strong>JSON</strong> fits settings files, answers from a web API, and anything a person edits or that has one nested structure.</p>
+        </section>
+
+        <section class="wrap prose">
+          <h2>Read and write JSONL in Python</h2>
+          <pre><code>import json
+
+with open("data.jsonl", encoding="utf-8") as f:
+    for line in f:
+        if line.strip():
+            record = json.loads(line)
+            print(record["city"])</code></pre>
+          <p>To add a record, open the file with <code>"a"</code>:</p>
+          <pre><code>with open("data.jsonl", "a", encoding="utf-8") as f:
+    f.write(json.dumps({"id": 3, "city": "Porto"}) + "\n")</code></pre>
+          <p>Leave <code>indent</code> out. It spreads a record over several lines, and the file is no longer JSONL. With pandas, use <code>pd.read_json("data.jsonl", lines=True)</code>.</p>
+        </section>
+
+        <section class="wrap prose">
+          <h2>Read JSONL in JavaScript</h2>
+          <p>In Node.js, <code>readline</code> gives you one line at a time. This read our 90 MB file with 78 MB of memory:</p>
+          <pre><code>import { createReadStream } from "node:fs";
+import { createInterface } from "node:readline";
+
+const lines = createInterface({ input: createReadStream("data.jsonl"), crlfDelay: Infinity });
+for await (const line of lines) {
+  if (line) console.log(JSON.parse(line).city);
+}</code></pre>
+          <p>For a small text, <code>text.trim().split("\n").map((line) =&gt; JSON.parse(line))</code> is enough.</p>
+        </section>
+
+        <section class="wrap prose">
+          <h2>Convert between the two</h2>
+          <p>With <a href="https://jqlang.org">jq</a>:</p>
+          <pre><code>jq -s . data.jsonl &gt; data.json      # JSONL to JSON
+jq -c '.[]' data.json &gt; data.jsonl   # JSON to JSONL</code></pre>
+          <p>Without installing anything, the <a href="/vue3-json-to-excel/jsonl-viewer/">viewer</a> does both, and saves to Excel or CSV as well.</p>
+        </section>
+
+        <section class="wrap prose">
+          <h2>Errors you get when you mix them up</h2>
+          <p>A normal JSON parser reads the first line, finds a second value and stops. In Python:</p>
+          <pre><code>json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 28)</code></pre>
+          <p>In Node.js:</p>
+          <pre><code>SyntaxError: Unexpected non-whitespace character after JSON at position 28 (line 2 column 1)</code></pre>
+          <p>Both mean that the file is probably JSONL, even if its name ends in <code>.json</code>. Read it line by line.</p>
+        </section>
+
+        <section class="wrap prose">
+          <h2>Questions</h2>
+          <h3>What does JSONL stand for?</h3>
+          <p>JSON Lines. Each line of the file is one complete JSON value, usually an object.</p>
+          <h3>Can I rename a .jsonl file to .json?</h3>
+          <p>No. A JSON parser stops at the second line, because a JSON file holds a single value. Convert it, for example with jq -s . data.jsonl &gt; data.json.</p>
+          <h3>What is the difference between NDJSON and JSONL?</h3>
+          <p>Two names for the same idea, one JSON value per line. Files from either usually work with tools for the other.</p>
+          <h3>Can a JSONL file have a header or comments?</h3>
+          <p>No. Every line is a value, and JSON has no comments. Put notes into a field of the record or into a separate file.</p>
+          <h3>Can JSONL records have different keys?</h3>
+          <p>Yes. Each line stands alone, so a record can have more or fewer keys than the one before. A table made from the file gets empty cells there.</p>
+        </section>
+      </article>
+      <section class="wrap prose related">
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="/vue3-json-to-excel/blog/what-is-a-json-file/">What is a JSON file?</a></li>
+          <li><a href="/vue3-json-to-excel/blog/read-json-file-python/">How to read a JSON file in Python</a></li>
+          <li><a href="/vue3-json-to-excel/blog/json-comments/">Comments in JSON files</a></li>
+        </ul>
+        <p>
+          Tools: <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a> ·
+          <a href="/vue3-json-to-excel/">JSON to Excel converter</a> ·
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV converter</a> ·
+          <a href="/vue3-json-to-excel/blog/">all guides</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>
+          <a href="/vue3-json-to-excel/">JSON to Excel</a> ·
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a> ·
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a> ·
+          <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a> ·
+          <a href="/vue3-json-to-excel/blog/">Blog</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a> ·
+          <a href="https://www.npmjs.com/package/vue3-json-to-excel">npm</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel/blob/main/LICENSE">MIT License</a>
+        </p>
+        <p>Made by <a href="https://halit.org">Halit Sever</a>. Spreadsheets are written by <a href="https://sheetjs.com">SheetJS</a>.</p>
+      </div>
+    </footer>
+  </body>
+</html>
