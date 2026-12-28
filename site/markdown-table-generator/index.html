@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Markdown Table Generator: From CSV or Excel</title>
+    <meta
+      name="description"
+      content="Paste CSV or Excel cells and get a clean Markdown table for GitHub. Set the alignment, fix a broken table and see why it does not render. Free, in your browser."
+    />
+    <link rel="canonical" href="https://projects.halit.org/vue3-json-to-excel/markdown-table-generator/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#42b883" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="vue3-json-to-excel" />
+    <meta property="og:title" content="Markdown table generator" />
+    <meta
+      property="og:description"
+      content="Paste CSV or Excel cells and get a clean Markdown table for GitHub, with alignment and escaped pipes."
+    />
+    <meta property="og:url" content="https://projects.halit.org/vue3-json-to-excel/markdown-table-generator/" />
+    <meta property="og:image" content="https://projects.halit.org/vue3-json-to-excel/og.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="vue3-json-to-excel: a Vue 3 component that downloads JSON as an Excel file" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Markdown table generator",
+      "url": "https://projects.halit.org/vue3-json-to-excel/markdown-table-generator/",
+      "description": "Paste CSV or Excel cells and get a clean Markdown table for GitHub. Set the alignment, fix a broken table and see why it does not render. Free, in your browser.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "jobTitle": "Developer",
+        "url": "https://halit.org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I make a table in Markdown?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Write the header cells between pipes, put a line of hyphens under them, then one line per row. Or paste your data into this page and copy the result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert CSV to a Markdown table?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste the CSV into the box or open the .csv file. The first row becomes the header. Commas inside quoted values stay in their cell."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I put a pipe in a Markdown table?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Write a backslash before it: \\|. This is needed inside backticks too. The generator does it for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I set the column width?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not in Markdown. The program that shows the table decides the width. If you need fixed widths, use an HTML table."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a Markdown table have no header?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The header line has to be there, but you can leave its cells empty. GitHub then shows an empty row at the top."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/vue3-json-to-excel/">
+          <img src="/favicon.svg" width="24" height="24" alt="" />
+          vue3-json-to-excel
+        </a>
+        <nav aria-label="Sections">
+          <a href="/vue3-json-to-excel/">JSON to Excel</a>
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a>
+          <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a>
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a>
+          <a href="/vue3-json-to-excel/blog/">Blog</a>
+          <a href="/vue3-json-to-excel/#vue-3">Vue 3 component</a>
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <h1>Markdown table generator</h1>
+        <p class="lead">
+          Paste CSV, cells from Excel or Google Sheets, or an existing Markdown table. You get a clean table with the pipes escaped and the columns lined up, ready for a README. Nothing is uploaded.
+        </p>
+      </section>
+
+      <section class="wrap" aria-label="Tool">
+        <div id="converter">
+          <noscript><p class="tool-status is-error">This tool needs JavaScript to run.</p></noscript>
+        </div>
+      </section>
+
+      <section class="wrap prose" id="syntax">
+        <h2>Markdown table syntax</h2>
+        <pre><code>| Command    | What it does       | Since |
+| :--------- | ------------------ | ----: |
+| git switch | Changes the branch |  2.23 |</code></pre>
+        <ul>
+          <li>The first line is the header. A table cannot start without one, but its cells may be empty.</li>
+          <li>The second line needs one group of hyphens per column. <code>:---</code> aligns left, <code>:---:</code> centers and <code>---:</code> aligns right.</li>
+          <li>The pipes at the start and end of a line are optional. The spaces that line up the columns are only for people who read the source.</li>
+          <li>Write a pipe inside a cell as <code>\|</code>, also inside backticks.</li>
+          <li>Write a line break inside a cell as <code>&lt;br&gt;</code>. Lists, headings and code blocks do not work in a cell.</li>
+        </ul>
+      </section>
+
+      <section class="wrap prose" id="not-rendering">
+        <h2>Why a Markdown table does not render</h2>
+        <p>I sent small tables with one mistake each to GitHub's own renderer on December 28, 2026:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Table</th><th>Result on GitHub</th></tr></thead>
+            <tbody>
+              <tr><td>Empty line between header and hyphens</td><td>No table</td></tr>
+              <tr><td>Two headers, one group of hyphens</td><td>No table</td></tr>
+              <tr><td>A row with one cell too many</td><td>Works, the extra cell is dropped</td></tr>
+              <tr><td>Only one hyphen per column</td><td>Works</td></tr>
+              <tr><td>No pipes at the edges</td><td>Works</td></tr>
+              <tr><td>Text right above the table, no empty line</td><td>Works</td></tr>
+              <tr><td>Empty header cells</td><td>Works</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Other programs can be stricter, so keep an empty line above the table and three hyphens per column. The generator
+          writes at least three. The dropped cell is the one to watch: it happens when a value contains a pipe that
+          is not escaped, and nothing tells you that text is missing.
+        </p>
+        <p>To repair a table, paste it into the box above. It is read again, padded and written back in clean form.</p>
+      </section>
+
+      <section class="wrap prose" id="convert">
+        <h2>From Excel, Google Sheets or CSV to Markdown</h2>
+        <p>
+          Select the cells, copy them and paste them into the box. Cells from a spreadsheet arrive with tabs between
+          them, and the page finds the delimiter by itself: tab, comma, semicolon or pipe. You can also open a .csv or
+          .xlsx file. From an Excel file it reads the first sheet and keeps the values as they look in the sheet.
+        </p>
+        <p>
+          Markdown has no merged cells. Unmerge them in the sheet first, or the cells after the first one stay empty. If
+          the data is JSON, the guide on <a href="/vue3-json-to-excel/blog/json-to-table/">JSON to table</a> shows the
+          way, and to make a plain file there is the <a href="/vue3-json-to-excel/csv-maker/">CSV maker</a>.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="faq">
+        <h2>FAQ</h2>
+        <h3>How do I make a table in Markdown?</h3>
+        <p>Write the header cells between pipes, put a line of hyphens under them, then one line per row. Or paste your data into this page and copy the result.</p>
+        <h3>How do I convert CSV to a Markdown table?</h3>
+        <p>Paste the CSV into the box or open the .csv file. The first row becomes the header. Commas inside quoted values stay in their cell.</p>
+        <h3>How do I put a pipe in a Markdown table?</h3>
+        <p>Write a backslash before it: <code>\|</code>. This is needed inside backticks too. The generator does it for you.</p>
+        <h3>Can I set the column width?</h3>
+        <p>Not in Markdown. The program that shows the table decides the width. If you need fixed widths, use an HTML table.</p>
+        <h3>Can a Markdown table have no header?</h3>
+        <p>The header line has to be there, but you can leave its cells empty. GitHub then shows an empty row at the top.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>
+          <a href="/vue3-json-to-excel/">JSON to Excel</a> ·
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a> ·
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a> ·
+          <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a> ·
+          <a href="/vue3-json-to-excel/csv-maker/">CSV maker</a> ·
+          <a href="/vue3-json-to-excel/markdown-table-generator/">Markdown tables</a> ·
+          <a href="/vue3-json-to-excel/blog/">Blog</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a> ·
+          <a href="https://www.npmjs.com/package/vue3-json-to-excel">npm</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel/blob/main/LICENSE">MIT License</a>
+        </p>
+        <p>Made by <a href="https://halit.org">Halit Sever</a>. Excel files are read by <a href="https://sheetjs.com">SheetJS</a>.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/markdown-table.js"></script>
+  </body>
+</html>

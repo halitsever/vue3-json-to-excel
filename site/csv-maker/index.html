@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSV Maker: Create a CSV File Online, Free</title>
+    <meta
+      name="description"
+      content="Create a CSV file online: type or paste your table, pick the delimiter and download. It also warns you about values that Excel would change, like leading zeros."
+    />
+    <link rel="canonical" href="https://projects.halit.org/vue3-json-to-excel/csv-maker/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#42b883" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="vue3-json-to-excel" />
+    <meta property="og:title" content="Create a CSV file online" />
+    <meta
+      property="og:description"
+      content="Type or paste a table and download it as CSV. The page warns about values that Excel would change."
+    />
+    <meta property="og:url" content="https://projects.halit.org/vue3-json-to-excel/csv-maker/" />
+    <meta property="og:image" content="https://projects.halit.org/vue3-json-to-excel/og.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="vue3-json-to-excel: a Vue 3 component that downloads JSON as an Excel file" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Create a CSV file online",
+      "url": "https://projects.halit.org/vue3-json-to-excel/csv-maker/",
+      "description": "Create a CSV file online: type or paste your table, pick the delimiter and download. It also warns you about values that Excel would change, like leading zeros.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "jobTitle": "Developer",
+        "url": "https://halit.org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I create a CSV file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fill in the table on this page and press Download. In Excel, use File > Save As and choose CSV UTF-8 (Comma delimited). In Google Sheets, use File > Download > Comma Separated Values."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I make a CSV file without Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A CSV file is plain text, so this page, Google Sheets, Notepad, TextEdit or a terminal can write one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does everything land in one column in Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Excel splits at the list separator of your region. Where the comma is the decimal separator, as in much of Europe, that is a semicolon. Choose Semicolon as the delimiter and download again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How large can the table be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This editor holds 500 rows and 40 columns. For larger data, export from the program that has it, or use the JSON to CSV converter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my table uploaded or saved?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The file is made in your browser. The table is gone when you close or reload the page, so download it first."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/vue3-json-to-excel/">
+          <img src="/favicon.svg" width="24" height="24" alt="" />
+          vue3-json-to-excel
+        </a>
+        <nav aria-label="Sections">
+          <a href="/vue3-json-to-excel/">JSON to Excel</a>
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a>
+          <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a>
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a>
+          <a href="/vue3-json-to-excel/blog/">Blog</a>
+          <a href="/vue3-json-to-excel/#vue-3">Vue 3 component</a>
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <h1>Create a CSV file online</h1>
+        <p class="lead">
+          Type into the table or paste cells from Excel or Google Sheets, then download the .csv file. Commas and quotes inside values are handled for you, and the page shows which values Excel would change. Your data stays in the browser.
+        </p>
+      </section>
+
+      <section class="wrap" aria-label="Tool">
+        <div id="converter">
+          <noscript><p class="tool-status is-error">This tool needs JavaScript to run.</p></noscript>
+        </div>
+      </section>
+
+      <section class="wrap prose" id="excel">
+        <h2>Open the file in Excel without losing zeros</h2>
+        <p>
+          A CSV file holds plain text. When you double click one, Excel guesses a type for each value and changes some
+          of them. The box under the output lists the values in your table that are at risk.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>In the file</th><th>What Excel does</th></tr></thead>
+            <tbody>
+              <tr><td><code>02116</code></td><td>Drops the leading zero: 2116</td></tr>
+              <tr><td><code>1234567890123456</code></td><td>Keeps 15 digits, the last becomes 0</td></tr>
+              <tr><td><code>3-4</code>, <code>MAR1</code></td><td>Can turn into a date</td></tr>
+              <tr><td><code>1E5</code></td><td>Reads it as 100000</td></tr>
+              <tr><td><code>=A1</code></td><td>Runs it as a formula</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          To keep them, open an empty workbook, choose <strong>Data &gt; From Text/CSV</strong>, select the file and set
+          those columns to Text before you load it. Quotes around the value do not help: Excel removes them first and
+          guesses afterwards.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="how-to">
+        <h2>How to create a CSV file in other programs</h2>
+        <h3>Excel</h3>
+        <p>
+          Choose <strong>File &gt; Save As</strong> and the type <strong>CSV UTF-8 (Comma delimited)</strong>. Only the
+          sheet you are on is saved, and formulas are saved as their results.
+        </p>
+        <h3>Google Sheets</h3>
+        <p>Choose <strong>File &gt; Download &gt; Comma Separated Values (.csv)</strong>. It also saves the current sheet only.</p>
+        <h3>Notepad on Windows</h3>
+        <p>
+          Type one row per line with commas between the values. In Save As, set the type to <strong>All files</strong>
+          and end the name with <code>.csv</code>. Otherwise you get <code>products.csv.txt</code>.
+        </p>
+        <h3>Mac: Numbers, TextEdit or the terminal</h3>
+        <p>
+          In Numbers, choose <strong>File &gt; Export To &gt; CSV</strong>. In TextEdit, choose
+          <strong>Format &gt; Make Plain Text</strong> before you save. In the terminal, on a Mac or on Linux:
+        </p>
+        <pre><code>cat &gt; products.csv &lt;&lt; 'EOF'
+sku,product,price
+00742,"Desk lamp, black",39.90
+EOF</code></pre>
+        <h3>Python</h3>
+        <pre><code>import csv
+
+rows = [["sku", "product"], ["00742", "Desk lamp, black"]]
+with open("products.csv", "w", newline="", encoding="utf-8") as f:
+    csv.writer(f).writerows(rows)</code></pre>
+        <p>Without <code>newline=""</code>, Windows adds an empty line after every row.</p>
+      </section>
+
+      <section class="wrap prose" id="rules">
+        <h2>The rules of a CSV file</h2>
+        <ul>
+          <li>Each row is one line and every row has the same number of values.</li>
+          <li>A value with a comma, a quote or a line break goes in double quotes: <code>"Desk lamp, black"</code>.</li>
+          <li>A quote inside a value is written twice: <code>"Monitor 27"" IPS"</code>.</li>
+          <li>There are no colors, formulas, column widths or second sheets.</li>
+        </ul>
+        <p>
+          The editor above applies these rules for you. If you need types or several sheets, make an Excel file with the
+          <a href="/vue3-json-to-excel/">JSON to Excel converter</a>. For a program that wants JSON, see
+          <a href="/vue3-json-to-excel/blog/csv-to-json/">CSV to JSON</a>. For a README, use the
+          <a href="/vue3-json-to-excel/markdown-table-generator/">Markdown table generator</a>.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="faq">
+        <h2>FAQ</h2>
+        <h3>How do I create a CSV file?</h3>
+        <p>Fill in the table on this page and press Download. In Excel, use File &gt; Save As and choose CSV UTF-8 (Comma delimited). In Google Sheets, use File &gt; Download &gt; Comma Separated Values.</p>
+        <h3>Can I make a CSV file without Excel?</h3>
+        <p>Yes. A CSV file is plain text, so this page, Google Sheets, Notepad, TextEdit or a terminal can write one.</p>
+        <h3>Why does everything land in one column in Excel?</h3>
+        <p>Excel splits at the list separator of your region. Where the comma is the decimal separator, as in much of Europe, that is a semicolon. Choose Semicolon as the delimiter and download again.</p>
+        <h3>How large can the table be?</h3>
+        <p>This editor holds 500 rows and 40 columns. For larger data, export from the program that has it, or use the <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV converter</a>.</p>
+        <h3>Is my table uploaded or saved?</h3>
+        <p>No. The file is made in your browser. The table is gone when you close or reload the page, so download it first.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>
+          <a href="/vue3-json-to-excel/">JSON to Excel</a> ·
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a> ·
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a> ·
+          <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a> ·
+          <a href="/vue3-json-to-excel/csv-maker/">CSV maker</a> ·
+          <a href="/vue3-json-to-excel/markdown-table-generator/">Markdown tables</a> ·
+          <a href="/vue3-json-to-excel/blog/">Blog</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a> ·
+          <a href="https://www.npmjs.com/package/vue3-json-to-excel">npm</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel/blob/main/LICENSE">MIT License</a>
+        </p>
+        <p>Made by <a href="https://halit.org">Halit Sever</a>. </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/csv-maker.js"></script>
+  </body>
+</html>

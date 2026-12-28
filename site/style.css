@@ -616,3 +616,85 @@ article .prose {
   margin: 12px 0;
   color: var(--muted);
 }
+
+/* csv maker and markdown table generator */
+.tool-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.tool-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.tool-single textarea {
+  height: 220px;
+}
+.tool-single .table-wrap {
+  margin: 10px 0;
+}
+.grid {
+  width: auto;
+  min-width: 100%;
+}
+.grid th {
+  padding: 4px 8px;
+  background: var(--code-bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.grid td {
+  min-width: 130px;
+  padding: 0;
+  border-left: 1px solid var(--line);
+}
+.grid input {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+.grid input:focus {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+.grid tbody tr:first-child input {
+  font-weight: 650;
+}
+.excel-note {
+  margin-top: 12px;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+.excel-note p,
+.excel-note ul {
+  margin: 4px 0;
+}
+.md-preview th span {
+  display: block;
+  margin-bottom: 4px;
+}
+.md-preview select {
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.md-preview td {
+  white-space: pre-line;
+}
+@media (max-width: 820px) {
+  .tool-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tool-single textarea {
+    height: 180px;
+  }
+}
