@@ -69,7 +69,7 @@ export function toCsv(rows, delimiter = ',', quoteAll = false) {
 const markdownCell = (value) => value.trim().replace(/(?<!\\)\|/g, '\\|').replace(/\r\n|\n|\r/g, '<br>');
 
 /** Chinese, Japanese, Korean and emoji characters take two columns in a monospace font. */
-const widthOf = (text) => [...text].reduce((n, c) => n + (/[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE6F\uFF00-\uFF60]|\p{Extended_Pictographic}/u.test(c) ? 2 : 1), 0);
+export const widthOf = (text) => [...text].reduce((n, c) => n + (/[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE6F\uFF00-\uFF60]|\p{Extended_Pictographic}/u.test(c) ? 2 : 1), 0);
 
 export function toMarkdown(rows, aligns = [], padded = true) {
   if (!rows.length) return '';

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slack Markdown: Converter, Cheat Sheet and Tables</title>
+    <meta
+      name="description"
+      content="Turn Markdown into text that Slack understands: bold, links, lists and tables. With a cheat sheet and what to do when Slack shows the asterisks instead."
+    />
+    <link rel="canonical" href="https://projects.halit.org/vue3-json-to-excel/slack-markdown/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#42b883" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="vue3-json-to-excel" />
+    <meta property="og:title" content="Slack Markdown converter and cheat sheet" />
+    <meta
+      property="og:description"
+      content="Turn Markdown into text that Slack understands: bold, links, lists and tables. With a cheat sheet and what to do when Slack shows the asterisks instead."
+    />
+    <meta property="og:url" content="https://projects.halit.org/vue3-json-to-excel/slack-markdown/" />
+    <meta property="og:image" content="https://projects.halit.org/vue3-json-to-excel/og.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="vue3-json-to-excel: a Vue 3 component that downloads JSON as an Excel file" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Slack Markdown converter and cheat sheet",
+      "url": "https://projects.halit.org/vue3-json-to-excel/slack-markdown/",
+      "description": "Turn Markdown into text that Slack understands: bold, links, lists and tables. With a cheat sheet and what to do when Slack shows the asterisks instead.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "jobTitle": "Developer",
+        "url": "https://halit.org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Slack support Markdown?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Partly. A typed message uses similar marks with other rules: one asterisk for bold and no headings or tables. Bots can send standard Markdown in a markdown block."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Slack show asterisks instead of bold text?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard Markdown writes bold with two asterisks, Slack with one. Pasted text also stays plain until you apply the formatting with Command Shift F or Ctrl Shift F."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I paste a Markdown table into Slack?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A message has no table syntax. Convert it here to a code block, which keeps the columns lined up, or put the table in a canvas. A bot can send a real table."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I make a link in Slack?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Select the words and paste the address over them. With the markup setting on, type [text](address). Bots write <address|text> in mrkdwn."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is mrkdwn?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The name of Slack's own formatting syntax for apps. It looks like Markdown, but bold, strikethrough and links are written differently."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/vue3-json-to-excel/">
+          <img src="/favicon.svg" width="24" height="24" alt="" />
+          vue3-json-to-excel
+        </a>
+        <nav aria-label="Sections">
+          <a href="/vue3-json-to-excel/">JSON to Excel</a>
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a>
+          <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a>
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a>
+          <a href="/vue3-json-to-excel/blog/">Blog</a>
+          <a href="/vue3-json-to-excel/#vue-3">Vue 3 component</a>
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <h1>Slack Markdown converter and cheat sheet</h1>
+        <p class="lead">
+          Slack writes bold with one asterisk and has no headings or tables in a message. Paste your Markdown, for example an answer from ChatGPT or Claude, and copy the version for Slack. Nothing is uploaded.
+        </p>
+      </section>
+
+      <section class="wrap" aria-label="Tool">
+        <div id="converter">
+          <noscript><p class="tool-status is-error">This tool needs JavaScript to run.</p></noscript>
+        </div>
+      </section>
+
+      <section class="wrap prose" id="cheat-sheet">
+        <h2>Slack Markdown cheat sheet</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Format</th><th>Markdown</th><th>Slack message</th></tr></thead>
+            <tbody>
+              <tr><td>Bold</td><td><code>**text**</code></td><td><code>*text*</code></td></tr>
+              <tr><td>Italic</td><td><code>*text*</code></td><td><code>_text_</code></td></tr>
+              <tr><td>Strikethrough</td><td><code>~~text~~</code></td><td><code>~text~</code></td></tr>
+              <tr><td>Code</td><td><code>`text`</code></td><td><code>`text`</code></td></tr>
+              <tr><td>Code block</td><td><code>```</code></td><td><code>```</code></td></tr>
+              <tr><td>Quote</td><td><code>&gt; text</code></td><td><code>&gt;text</code></td></tr>
+              <tr><td>Link</td><td><code>[text](url)</code></td><td><code>[text](url)</code></td></tr>
+              <tr><td>Heading</td><td><code>## text</code></td><td>None, use bold</td></tr>
+              <tr><td>Table</td><td><code>| a | b |</code></td><td>None, use a code block</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The Slack column is from the <a href="https://slack.com/help/articles/360039953113-Format-your-messages-in-Slack-with-markup">help page on markup</a>, read on December 28, 2026. A single asterisk is the trap: it means italic in Markdown and bold in Slack.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="paste">
+        <h2>Paste Markdown into Slack</h2>
+        <ol>
+          <li>Convert the text above and copy it.</li>
+          <li>Paste it into the message field.</li>
+          <li>Press <kbd>Command</kbd> <kbd>Shift</kbd> <kbd>F</kbd>, or <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F</kbd> on Windows and Linux. Slack lists this in its <a href="https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts">keyboard shortcuts</a> as "Apply markdown formatting".</li>
+        </ol>
+        <p>
+          If you do this often, open Preferences, then Advanced, and turn on "Format messages with markup". Slack then formats the text after you send it, and the toolbar disappears from the message field.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="tables">
+        <h2>Tables in Slack</h2>
+        <p>If you send a Markdown table as a message, people see pipes and hyphens. There are three ways around it:</p>
+        <ul>
+          <li><strong>Code block.</strong> The converter lines up the columns with spaces. This works in every message. Keep it narrow, because long lines wrap on a phone.</li>
+          <li><strong>Canvas.</strong> A <a href="https://slack.com/help/articles/203950418-Use-a-canvas-in-Slack">canvas</a> can hold a real table that others can edit.</li>
+          <li><strong>A bot.</strong> The <a href="https://docs.slack.dev/reference/block-kit/blocks/markdown-block">markdown block</a> takes a Markdown table and shows it as a table. The <a href="https://docs.slack.dev/reference/block-kit/blocks/table-block">table block</a> gives control over each column, with up to 100 rows and 20 columns.</li>
+        </ul>
+        <p>If your data is still in Excel or a CSV file, make the table first with the <a href="/vue3-json-to-excel/markdown-table-generator/">Markdown table generator</a>.</p>
+      </section>
+
+      <section class="wrap prose" id="bots">
+        <h2>Markdown from a bot or webhook</h2>
+        <p>Slack has two formats for apps, and they don't mix:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>mrkdwn</th><th>markdown block</th></tr></thead>
+            <tbody>
+              <tr><td>Bold</td><td><code>*text*</code></td><td><code>**text**</code></td></tr>
+              <tr><td>Link</td><td><code>&lt;url|text&gt;</code></td><td><code>[text](url)</code></td></tr>
+              <tr><td>Headings</td><td>No</td><td>Yes, all in one size</td></tr>
+              <tr><td>Tables</td><td>No</td><td>Yes</td></tr>
+              <tr><td>Task lists</td><td>No</td><td>Yes</td></tr>
+              <tr><td>Images</td><td>No</td><td>Shown as a link</td></tr>
+              <tr><td>Escape</td><td><code>&amp;</code> <code>&lt;</code> <code>&gt;</code> as HTML entities</td><td>Backslash</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          For text from an AI model, take the markdown block. It was made for that, and you send the answer as it is. One message takes 12,000 characters of it. Use mrkdwn for short messages you write yourself, or where only a text object is allowed. The rules are in Slack's guide to <a href="https://docs.slack.dev/messaging/formatting-message-text">formatting message text</a>.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="faq">
+        <h2>FAQ</h2>
+        <h3>Does Slack support Markdown?</h3>
+        <p>Partly. A typed message uses similar marks with other rules: one asterisk for bold and no headings or tables. Bots can send standard Markdown in a markdown block.</p>
+        <h3>Why does Slack show asterisks instead of bold text?</h3>
+        <p>Standard Markdown writes bold with two asterisks, Slack with one. Pasted text also stays plain until you apply the formatting with Command Shift F or Ctrl Shift F.</p>
+        <h3>How do I paste a Markdown table into Slack?</h3>
+        <p>A message has no table syntax. Convert it here to a code block, which keeps the columns lined up, or put the table in a canvas. A bot can send a real table.</p>
+        <h3>How do I make a link in Slack?</h3>
+        <p>Select the words and paste the address over them. With the markup setting on, type [text](address). Bots write &lt;address|text&gt; in mrkdwn.</p>
+        <h3>What is mrkdwn?</h3>
+        <p>The name of Slack's own formatting syntax for apps. It looks like Markdown, but bold, strikethrough and links are written differently.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>
+          <a href="/vue3-json-to-excel/">JSON to Excel</a> ·
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a> ·
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a> ·
+          <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a> ·
+          <a href="/vue3-json-to-excel/csv-maker/">CSV maker</a> ·
+          <a href="/vue3-json-to-excel/markdown-table-generator/">Markdown tables</a> ·
+          <a href="/vue3-json-to-excel/slack-markdown/">Slack Markdown</a> ·
+          <a href="/vue3-json-to-excel/blog/">Blog</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a> ·
+          <a href="https://www.npmjs.com/package/vue3-json-to-excel">npm</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel/blob/main/LICENSE">MIT License</a>
+        </p>
+        <p>Made by <a href="https://halit.org">Halit Sever</a>. Excel files are read by <a href="https://sheetjs.com">SheetJS</a>.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/slack-markdown.js"></script>
+  </body>
+</html>
