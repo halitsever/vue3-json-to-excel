@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>XML to CSV Converter: Nested XML to Rows, and CSV to XML</title>
+    <meta
+      name="description"
+      content="Turn XML into CSV or Excel in your browser. Choose which tag becomes a row, keep attributes and nested tags as columns, or go from CSV back to XML."
+    />
+    <link rel="canonical" href="https://projects.halit.org/vue3-json-to-excel/xml-to-csv/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#42b883" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="vue3-json-to-excel" />
+    <meta property="og:title" content="XML to CSV converter" />
+    <meta
+      property="og:description"
+      content="Turn XML into CSV or Excel in your browser, choose which tag becomes a row, or go from CSV back to XML."
+    />
+    <meta property="og:url" content="https://projects.halit.org/vue3-json-to-excel/xml-to-csv/" />
+    <meta property="og:image" content="https://projects.halit.org/vue3-json-to-excel/og.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="vue3-json-to-excel: a Vue 3 component that downloads JSON as an Excel file" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "XML to CSV converter",
+      "url": "https://projects.halit.org/vue3-json-to-excel/xml-to-csv/",
+      "description": "Turn XML into CSV or Excel in your browser. Choose which tag becomes a row, keep attributes and nested tags as columns, or go from CSV back to XML.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "jobTitle": "Developer",
+        "url": "https://halit.org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert XML to CSV?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste the XML or open the file on this page, check which tag stands for one row, and press Download. The same table can be saved as an Excel file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my XML in one row, or in far too many?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every tag that repeats can be a row. Change the choice under \"One row per\" to the tag that stands for one record, such as order or item."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to attributes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They get their own columns with an @ before the name. The order in \u003corder id=\"1001\"> has the column @id."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert CSV to XML?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose \"CSV to XML\" above. The first row gives the tag names, and you choose the root tag and the row tag."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my file uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Your browser reads and converts it. Nothing is sent to a server."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/vue3-json-to-excel/">
+          <img src="/favicon.svg" width="24" height="24" alt="" />
+          vue3-json-to-excel
+        </a>
+        <nav aria-label="Sections">
+          <a href="/vue3-json-to-excel/">JSON to Excel</a>
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a>
+          <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a>
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a>
+          <a href="/vue3-json-to-excel/blog/">Blog</a>
+          <a href="/vue3-json-to-excel/#vue-3">Vue 3 component</a>
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <h1>XML to CSV converter</h1>
+        <p class="lead">
+          Paste XML or open a file and choose which tag becomes a row. Attributes and nested tags turn into columns. Save the table as CSV or Excel, or go the other way, from CSV to XML. Your data stays in the browser.
+        </p>
+      </section>
+
+      <section class="wrap" aria-label="Tool">
+        <div id="converter">
+          <noscript><p class="tool-status is-error">This tool needs JavaScript to run.</p></noscript>
+        </div>
+      </section>
+
+      <section class="wrap prose" id="rows">
+        <h2>Which tag becomes a row?</h2>
+        <p>
+          XML is a tree and CSV is a flat table, so one level of the tree has to give the rows. The example above is a
+          shop with two orders and three items. Both of these are right, for different questions:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>One row per</th><th>You get</th></tr></thead>
+            <tbody>
+              <tr><td><code>order</code></td><td>2 rows. Two items in one order share a cell: <code>LMP-1; CBL-3</code></td></tr>
+              <tr><td><code>item</code></td><td>3 rows, one per product</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          With <code>item</code>, tick <strong>Repeat the values of the parent in every row</strong>. Each product then
+          has the order number and the customer next to it, which is what you need for a pivot table.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="columns">
+        <h2>What the column names mean</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>In the XML</th><th>Column</th></tr></thead>
+            <tbody>
+              <tr><td><code>&lt;order id="1001"&gt;</code></td><td><code>@id</code></td></tr>
+              <tr><td><code>&lt;customer&gt;&lt;name&gt;</code></td><td><code>customer.name</code></td></tr>
+              <tr><td><code>&lt;media:title&gt;</code></td><td><code>media:title</code></td></tr>
+              <tr><td>The same tag twice in a row</td><td>One column, values joined with <code>;</code></td></tr>
+              <tr><td>A tag that some rows don't have</td><td>An empty cell in those rows</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Values are taken as they are. A zip code like <code>02116</code> keeps its zero in the file, but Excel drops
+          it when you double click the CSV. The .xlsx download keeps it, because every cell is stored as text. More on
+          that at <a href="/vue3-json-to-excel/csv-maker/#excel">opening a CSV without losing zeros</a>.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="mistakes">
+        <h2>The XML has a mistake</h2>
+        <p>One wrong character is enough for a parser to stop. The page shows the line. The usual reasons:</p>
+        <ul>
+          <li>A bare <code>&amp;</code> in the text, often in a link. Write <code>&amp;amp;</code>.</li>
+          <li>A tag that is not closed, or closed in the wrong order.</li>
+          <li>Two root tags, for example after joining two files. Put one tag around both.</li>
+          <li><code>&lt;Name&gt;</code> closed with <code>&lt;/name&gt;</code>. Capital letters count.</li>
+          <li>A blank line or text before <code>&lt;?xml</code>. The page removes blank lines there for you.</li>
+        </ul>
+      </section>
+
+      <section class="wrap prose" id="python">
+        <h2>XML to CSV in Python</h2>
+        <p>If you do this every week, a script is quicker. This one needs no extra packages:</p>
+        <pre><code>import csv
+import xml.etree.ElementTree as ET
+
+rows = []
+for order in ET.parse("orders.xml").iter("order"):
+    row = {"id": order.get("id")}
+    row["name"] = order.findtext("customer/name", "")
+    row["zip"] = order.findtext("customer/zip", "")
+    rows.append(row)
+
+with open("orders.csv", "w", newline="", encoding="utf-8-sig") as f:
+    out = csv.DictWriter(f, fieldnames=rows[0].keys())
+    out.writeheader()
+    out.writerows(rows)</code></pre>
+        <p>
+          <code>findtext</code> takes a path, so nested tags are no problem, and the second value is used when the tag is
+          missing. <code>utf-8-sig</code> helps Excel with accented letters. If your tags have a namespace, as in
+          <code>xmlns="..."</code> at the top, use <code>.iterfind(".//{*}order")</code> instead of <code>.iter("order")</code> and
+          <code>{*}customer/{*}name</code> as the path. That works from Python 3.8 on.
+        </p>
+        <p>
+          pandas has <a href="https://pandas.pydata.org/docs/reference/api/pandas.read_xml.html">read_xml</a>, but its
+          documentation says it is made for shallow XML. Nested tags have to be flattened first.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="excel">
+        <h2>Open XML in Excel</h2>
+        <p>
+          In Excel for Microsoft 365, choose <strong>Data &gt; Get Data &gt; From File &gt; From XML</strong>. In the
+          window that opens, pick the tag that holds your rows and load it. Then save as CSV UTF-8. These are
+          <a href="https://support.microsoft.com/en-us/office/import-xml-data-6eca3906-d6c9-4f0d-b911-c736da817fa4">Microsoft's steps</a>,
+          read on December 29, 2026.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="faq">
+        <h2>FAQ</h2>
+        <h3>How do I convert XML to CSV?</h3>
+        <p>Paste the XML or open the file on this page, check which tag stands for one row, and press Download. The same table can be saved as an Excel file.</p>
+        <h3>Why is my XML in one row, or in far too many?</h3>
+        <p>Every tag that repeats can be a row. Change the choice under "One row per" to the tag that stands for one record, such as order or item.</p>
+        <h3>What happens to attributes?</h3>
+        <p>They get their own columns with an @ before the name. The order in &lt;order id="1001"&gt; has the column @id.</p>
+        <h3>Can I convert CSV to XML?</h3>
+        <p>Yes. Choose "CSV to XML" above. The first row gives the tag names, and you choose the root tag and the row tag.</p>
+        <h3>Is my file uploaded?</h3>
+        <p>No. Your browser reads and converts it. Nothing is sent to a server.</p>
+        <p>For other formats there are <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a>, <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a> and the <a href="/vue3-json-to-excel/markdown-table-generator/">Markdown table generator</a>.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>
+          <a href="/vue3-json-to-excel/">JSON to Excel</a> ·
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a> ·
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a> ·
+          <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a> ·
+          <a href="/vue3-json-to-excel/xml-to-csv/">XML to CSV</a> ·
+          <a href="/vue3-json-to-excel/csv-maker/">CSV maker</a> ·
+          <a href="/vue3-json-to-excel/markdown-table-generator/">Markdown tables</a> ·
+          <a href="/vue3-json-to-excel/slack-markdown/">Slack Markdown</a> ·
+          <a href="/vue3-json-to-excel/blog/">Blog</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a> ·
+          <a href="https://www.npmjs.com/package/vue3-json-to-excel">npm</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel/blob/main/LICENSE">MIT License</a>
+        </p>
+        <p>Made by <a href="https://halit.org">Halit Sever</a>. Excel files are written by <a href="https://sheetjs.com">SheetJS</a>.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/xml-to-csv.js"></script>
+  </body>
+</html>

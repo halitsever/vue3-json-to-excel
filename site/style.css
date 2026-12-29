@@ -409,7 +409,8 @@ td {
   gap: 8px;
   align-items: center;
 }
-.tool-select select {
+.tool-select select,
+.tool-select input {
   min-width: 0;
   max-width: 100%;
   padding: 6px 8px;
