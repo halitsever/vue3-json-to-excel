@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="https://raw.githubusercontent.com/halitsever/vue3-json-to-excel/main/.github/logo.svg" height="80" width="80" alt="vue3-json-to-excel logo"/>
-<br/>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=Vue3%20JSON%20to%20Excel">
+<img src="assets/readme-banner.webp" width="100%" alt="Vue 3 JSON to Excel: component that exports JSON to an .xlsx file"/>
 
 <p align="center">
 Vue 3 component that exports JSON to an Excel (.xlsx) file in the browser, built on SheetJS.<br>

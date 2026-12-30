@@ -33,6 +33,6 @@ vue3-json-to-excel is a small npm package: one Vue 3 component that Vue apps use
 - Commit messages are a conventional-commit subject line in English, with no body and no trailer.
 - Work on a branch and open a PR against `main`. The owner merges.
 - New text carries no emoji. Code comments stay short, one line where possible, and explain why.
-- The README follows the owner's template. Every image served from `halitsever-api.vercel.app` stays byte-for-byte. Only the `title=` value of `api/repo-title` and the link around `api/issue` may be corrected.
+- The README follows the owner's template. Every image served from `halitsever-api.vercel.app` stays byte-for-byte. Only the link around `api/issue` may be corrected. `assets/readme-banner.webp` replaces the template's icon and `api/repo-title` image, so don't add them back.
 - `llms.txt` at the repo root links files by their GitHub URLs. Update it when you move or rename one.
 - The owner bumps versions and pushes the matching `v*` tag to publish.
