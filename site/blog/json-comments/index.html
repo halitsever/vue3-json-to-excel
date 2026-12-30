@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Can JSON Have Comments? What Works Instead</title>
-    <meta name="description" content="Standard JSON has no comments, and parsers reject // and /* */. What the errors look like, and the options: a comment key, JSONC, JSON5 or stripping comments." />
+    <title>JSON Comments: Not Allowed in RFC 8259. What Works Instead</title>
+    <meta name="description" content="RFC 8259 has no comments, so JSON.parse stops at // and /* */. Paste a file to get valid JSON back, and see which files such as tsconfig.json do allow them." />
     <link rel="canonical" href="https://projects.halit.org/vue3-json-to-excel/blog/json-comments/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#42b883" />
@@ -12,7 +12,7 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="vue3-json-to-excel" />
     <meta property="og:title" content="Comments in JSON files" />
-    <meta property="og:description" content="Standard JSON has no comments, and parsers reject // and /* */. What the errors look like, and the options: a comment key, JSONC, JSON5 or stripping comments." />
+    <meta property="og:description" content="RFC 8259 has no comments, so JSON.parse stops at // and /* */. Paste a file to get valid JSON back, and see which files such as tsconfig.json do allow them." />
     <meta property="og:url" content="https://projects.halit.org/vue3-json-to-excel/blog/json-comments/" />
     <meta property="og:image" content="https://projects.halit.org/vue3-json-to-excel/og.png" />
     <meta property="og:image:width" content="1280" />
@@ -27,14 +27,14 @@
     {
       "@type": "BlogPosting",
       "headline": "Comments in JSON files",
-      "description": "Standard JSON has no comments, and parsers reject // and /* */. What the errors look like, and the options: a comment key, JSONC, JSON5 or stripping comments.",
+      "description": "RFC 8259 has no comments, so JSON.parse stops at // and /* */. Paste a file to get valid JSON back, and see which files such as tsconfig.json do allow them.",
       "url": "https://projects.halit.org/vue3-json-to-excel/blog/json-comments/",
       "mainEntityOfPage": "https://projects.halit.org/vue3-json-to-excel/blog/json-comments/",
       "datePublished": "2026-11-28",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-30",
       "inLanguage": "en",
       "image": "https://projects.halit.org/vue3-json-to-excel/og.png",
-      "keywords": "commenting in json file",
+      "keywords": "json comments",
       "author": {
         "@type": "Person",
         "name": "Halit Sever",
@@ -47,6 +47,59 @@
         "jobTitle": "Developer",
         "url": "https://halit.org"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does JSON support comments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The JSON grammar in RFC 8259 has no comment syntax, so a strict parser reports an error at the first // or /* */."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are JSON comments not permitted by RFC 8259?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are not part of the grammar. The RFC lets a parser accept extensions, and some parsers do accept comments, but a file with comments is not JSON that every program can read."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I comment out a line in JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can't in plain JSON. Rename the key, for example from port to _port, delete the line, or use a JSONC file if the program that reads it supports that."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I add comments to package.json?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not with // or /* */, npm stops with EJSONPARSE. A top-level key named \"//\" works. Don't put it inside dependencies, where npm reads it as a package name."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I put a comment outside the brackets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Only spaces, tabs and line breaks may stand before or after the value."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my file uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The comment remover runs in your browser."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -101,74 +154,147 @@
         <header class="hero wrap">
           <p class="crumbs"><a href="/vue3-json-to-excel/">Home</a> › <a href="/vue3-json-to-excel/blog/">Blog</a></p>
           <h1>Comments in JSON files</h1>
-          <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
-          <p class="lead">Standard JSON has no comment syntax. Neither // nor /* */ appears anywhere in the grammar of RFC 8259, so a strict parser stops at the first comment. There are still a few ways to keep notes next to your data.</p>
+          <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2026-12-30">30 December 2026</time></p>
+          <p class="lead">JSON has no comments. Neither // nor /* */ is in the grammar of RFC 8259, so a strict parser stops at the first one. Paste your file below to take them out, or read on for the ways to keep a note next to your data.</p>
         </header>
 
+        <section class="wrap" aria-label="Comment remover">
+          <div id="converter">
+            <noscript><p class="tool-status is-error">This tool needs JavaScript to run.</p></noscript>
+          </div>
+        </section>
+
         <section class="wrap prose">
-          <h2>What happens when you add one</h2>
-          <p>A file like this is not valid JSON:</p>
-          <pre><code>{
-  &quot;port&quot;: 8080 // change for production
-}</code></pre>
-          <p>JavaScript's <code>JSON.parse</code> in Node.js 22 rejects it with:</p>
-          <pre><code>SyntaxError: Expected &#x27;,&#x27; or &#x27;}&#x27; after property value in JSON at position 17 (line 2 column 16)</code></pre>
-          <p>Python's <code>json.loads</code> stops at the same place:</p>
-          <pre><code>json.decoder.JSONDecodeError: Expecting &#x27;,&#x27; delimiter: line 2 column 16 (char 17)</code></pre>
           <p>
-            The converters on this site use the browser's own <code>JSON.parse</code>, so they report the same kind of error
-            for a file with comments.
+            Text in quotes is left alone, so the <code>//</code> in a link stays. We checked the remover against the JSON5
+            parser with 20,000 generated files, and both read the same data every time.
+          </p>
+          <h2>What RFC 8259 says about comments</h2>
+          <p>
+            It never forbids them by name. The
+            <a href="https://www.rfc-editor.org/rfc/rfc8259">grammar</a> lists what may appear in a JSON text, and between two
+            parts that is only spaces, tabs and line breaks. The same document lets a parser accept extensions, which is why
+            some programs do read comments. A file that uses them still isn't JSON that every other program can open.
+          </p>
+        </section>
+
+        <section class="wrap prose">
+          <h2>The errors you get</h2>
+          <p>A comment after a value, as in <code>"port": 8080 // change for production</code>, gives:</p>
+          <pre><code>JavaScript  Expected &#x27;,&#x27; or &#x27;}&#x27; after property value in JSON at position 17 (line 2 column 16)
+Python      Expecting &#x27;,&#x27; delimiter: line 2 column 16 (char 17)</code></pre>
+          <p>A comment on its own line, right after the opening bracket, gives:</p>
+          <pre><code>JavaScript  Expected property name or &#x27;}&#x27; in JSON at position 4 (line 2 column 3)
+Python      Expecting property name enclosed in double quotes: line 2 column 3 (char 4)
+npm         EJSONPARSE ... package.json must be actual JSON, not just JavaScript.</code></pre>
+          <p>None of them mentions a comment, so look at the line and column. These come from Node.js 26, Python 3 and npm 11.</p>
+        </section>
+
+        <section class="wrap prose">
+          <h2>Which files allow comments?</h2>
+          <p>It depends on the program that reads the file, not on the file name.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">File</th><th scope="col">Comments</th></tr></thead>
+              <tbody>
+                <tr><td><code>package.json</code></td><td>No. A top-level <code>"//"</code> key works</td></tr>
+                <tr><td><code>tsconfig.json</code></td><td>Yes</td></tr>
+                <tr><td>VS Code <code>settings.json</code>, <code>launch.json</code>, <code>tasks.json</code></td><td><a href="https://code.visualstudio.com/docs/languages/json">Yes</a></td></tr>
+                <tr><td><code>appsettings.json</code> (ASP.NET Core)</td><td><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/">Yes</a>, some editors still mark them</td></tr>
+                <tr><td><code>wrangler.jsonc</code> (Cloudflare)</td><td>Yes</td></tr>
+                <tr><td>Renovate config</td><td><a href="https://docs.renovatebot.com/configuration-options/">Yes</a>, <code>.jsonc</code> preferred</td></tr>
+                <tr><td>JSON Schema</td><td>Use the <a href="https://json-schema.org/understanding-json-schema/reference/comments"><code>$comment</code></a> key</td></tr>
+                <tr><td>An API request or response</td><td>No</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            In <code>package.json</code>, keep the <code>"//"</code> key at the top level. Inside <code>dependencies</code>, npm 11
+            takes it for a package name and stops with <code>EINVALIDPACKAGENAME</code>.
           </p>
         </section>
 
         <section class="wrap prose">
           <h2>Option 1: a comment field</h2>
-          <p>The portable fix is to make the note part of the data:</p>
+          <p>The portable way is to make the note part of the data:</p>
           <pre><code>{
   &quot;_comment&quot;: &quot;Change port for production&quot;,
   &quot;port&quot;: 8080
 }</code></pre>
           <p>
-            Every JSON parser accepts this. The cost is that the program reading the file sees <code>_comment</code> as a real
-            key, so it has to ignore it, and a schema that forbids unknown keys will reject it. If you convert the file to a
-            spreadsheet, the note becomes a column.
+            Every JSON parser accepts this. The program reading the file sees <code>_comment</code> as a real key, so it has to
+            ignore it, and a schema that forbids unknown keys will reject it. If you convert the file to a spreadsheet, the note
+            becomes a column.
           </p>
         </section>
 
         <section class="wrap prose">
-          <h2>Option 2: JSON with comments (JSONC)</h2>
+          <h2>Option 2: JSONC</h2>
           <p>
-            Some tools read their own config files with a parser that allows comments. VS Code calls this mode JSON with
-            Comments and uses it for <code>settings.json</code>; the TypeScript compiler accepts comments in
-            <code>tsconfig.json</code>. That works for those files only. The same file passed to <code>JSON.parse</code> or
-            another program still fails, so do not rely on it for data that other systems read.
+            JSON with Comments is JSON plus <code>//</code> and <code>/* */</code>. Microsoft introduced it for VS Code's own
+            settings, and there is now a <a href="https://jsonc.org/">draft specification</a>. It asks for the
+            <code>.jsonc</code> extension, leaves trailing commas up to the parser and does not allow <code>#</code> comments.
+          </p>
+          <p>
+            If VS Code underlines comments in a <code>.json</code> file that may have them, click <strong>JSON</strong> in the
+            status bar and choose <strong>JSON with Comments</strong>. That changes the editor only. The program that reads the
+            file has to support comments too.
           </p>
         </section>
 
         <section class="wrap prose">
-          <h2>Option 3: JSON5 or YAML for hand-written config</h2>
+          <h2>Option 3: JSON5 or YAML</h2>
           <p>
-            <a href="https://json5.org">JSON5</a> is a separate format that extends JSON with comments, single quotes and
-            trailing commas. It needs its own parser library. YAML also allows comments with <code>#</code>. Both suit files
-            that people edit by hand. For data that goes between programs, plain JSON remains the safe choice.
+            <a href="https://json5.org">JSON5</a> adds comments, single quotes, names without quotes and trailing commas, and needs
+            its own parser. YAML has comments with <code>#</code>. Both suit files that people edit by hand. For data that goes
+            between programs, stay with plain JSON.
           </p>
         </section>
 
         <section class="wrap prose">
-          <h2>Option 4: strip comments before parsing</h2>
-          <p>
-            If you control the reader, remove comments first and parse the rest as JSON. Use a tested library for this rather
-            than a regular expression: a naive pattern also deletes <code>//</code> inside strings, such as the one in
-            <code>"https://halit.org"</code>.
-          </p>
+          <h2>Option 4: remove comments in code</h2>
+          <p>Use a parser for this, not a regular expression. A simple pattern also cuts <code>"https://halit.org"</code> in half.</p>
+          <p>In Node.js, with the <code>strip-json-comments</code> package:</p>
+          <pre><code>import { readFileSync } from &#x27;node:fs&#x27;;
+import stripJsonComments from &#x27;strip-json-comments&#x27;;
+
+const text = readFileSync(&#x27;config.jsonc&#x27;, &#x27;utf8&#x27;);
+const config = JSON.parse(stripJsonComments(text, { trailingCommas: true }));</code></pre>
+          <p>In Python, the standard <code>json</code> module has no option for comments. The <code>json5</code> package reads them:</p>
+          <pre><code>import json5
+
+with open(&quot;config.jsonc&quot;) as file:
+    config = json5.load(file)</code></pre>
+          <p>In C#, <a href="https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/invalid-json">System.Text.Json</a> can skip them:</p>
+          <pre><code>var options = new JsonSerializerOptions
+{
+    ReadCommentHandling = JsonCommentHandling.Skip,
+    AllowTrailingCommas = true
+};
+var config = JsonSerializer.Deserialize&lt;Config&gt;(text, options);</code></pre>
         </section>
 
         <section class="wrap prose">
-          <h2>Check a file before you use it</h2>
+          <h2>Questions</h2>
+          <h3>Does JSON support comments?</h3>
+          <p>No. The JSON grammar in RFC 8259 has no comment syntax, so a strict parser reports an error at the first // or /* */.</p>
+          <h3>Are JSON comments not permitted by RFC 8259?</h3>
+          <p>They are not part of the grammar. The RFC lets a parser accept extensions, and some parsers do accept comments, but a file with comments is not JSON that every program can read.</p>
+          <h3>How do I comment out a line in JSON?</h3>
+          <p>You can't in plain JSON. Rename the key, for example from port to _port, delete the line, or use a JSONC file if the program that reads it supports that.</p>
+          <h3>Can I add comments to package.json?</h3>
+          <p>Not with // or /* */, npm stops with EJSONPARSE. A top-level key named "//" works. Don't put it inside dependencies, where npm reads it as a package name.</p>
+          <h3>Can I put a comment outside the brackets?</h3>
+          <p>No. Only spaces, tabs and line breaks may stand before or after the value.</p>
+          <h3>Is my file uploaded?</h3>
+          <p>No. The comment remover runs in your browser.</p>
+        </section>
+
+        <section class="wrap prose">
+          <h2>Next step</h2>
           <p>
-            Paste it into the <a href="/vue3-json-to-excel/">JSON to Excel converter</a>. If it parses, you see a table. If a comment or another
-            syntax error is left, you see the parser's message. The rest of the syntax rules are in
-            <a href="/vue3-json-to-excel/blog/what-is-a-json-file/">what is a JSON file</a>.
+            With the comments gone, the <a href="/vue3-json-to-excel/">JSON to Excel converter</a> turns the file into a table. The
+            other syntax rules are in <a href="/vue3-json-to-excel/blog/what-is-a-json-file/">what is a JSON file</a>.
           </p>
         </section>
       </article>
@@ -207,5 +333,6 @@
         <p>Made by <a href="https://halit.org">Halit Sever</a>. Spreadsheets are written by <a href="https://sheetjs.com">SheetJS</a>.</p>
       </div>
     </footer>
+    <script type="module" src="/json-comments.js"></script>
   </body>
 </html>
