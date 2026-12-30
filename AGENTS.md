@@ -24,6 +24,7 @@ vue3-json-to-excel is a small npm package: one Vue 3 component that Vue apps use
 - `site/html-table.mjs` reads HTML tables for the HTML table converter and is covered by `test/html-table.test.mjs`. It is not part of the npm package.
 - `site/tables.mjs` reads and writes CSV and Markdown tables for the CSV maker and Markdown table pages and is covered by `test/tables.test.mjs`. It is not part of the npm package.
 - `site/slack.mjs` turns Markdown into Slack text for the Slack Markdown page and is covered by `test/slack.test.mjs`. It is not part of the npm package.
+- `site/json-comments.mjs` takes comments and trailing commas out of JSON for the JSON comments post and is covered by `test/json-comments.test.mjs`. It is not part of the npm package.
 - Every `index.html` under `site/` is a page: `vite.site.config.mjs` collects them as build inputs. Add a new page to `site/public/sitemap.xml` and link it from the others. `site/excel-to-json/` reads spreadsheets with SheetJS directly, not through the component.
 - The package ships `dist/` and `types/`. `dist/` is ignored by git. `types/index.d.ts` is written by hand, so update it when props or exports change.
 - `src/LICENSE` (2021) and the root `LICENSE` (2022) differ.

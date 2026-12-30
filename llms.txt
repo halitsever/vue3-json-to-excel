@@ -16,6 +16,7 @@ Install with `npm i vue3-json-to-excel`. `<vue3-json-to-excel :jsonData="rows" f
 - [CSV maker](https://projects.halit.org/vue3-json-to-excel/csv-maker/): table editor that writes a .csv or .tsv file and lists the values Excel would change, with steps for Excel, Google Sheets, Notepad, Mac and Python
 - [Markdown table generator](https://projects.halit.org/vue3-json-to-excel/markdown-table-generator/): CSV, spreadsheet cells, .xlsx or an existing Markdown table to a clean Markdown table, with what GitHub renders and what it does not
 - [Slack Markdown converter](https://projects.halit.org/vue3-json-to-excel/slack-markdown/): Markdown to a Slack message, bot mrkdwn or a markdown block payload, tables to aligned text, with a cheat sheet
+- [Comments in JSON](https://projects.halit.org/vue3-json-to-excel/blog/json-comments/): a remover for comments and trailing commas, what RFC 8259 says, which config files allow comments, code for Node.js, Python and C#
 - [What is a JSONL file](https://projects.halit.org/vue3-json-to-excel/blog/jsonl-vs-json/): JSONL vs JSON, a 90 MB memory test, Python and Node.js code, converting with jq
 - [README](https://github.com/halitsever/vue3-json-to-excel/blob/main/Readme.MD): install, usage, props and a full example
 - [Component source](https://github.com/halitsever/vue3-json-to-excel/blob/main/src/vue3-json-to-excel.vue): props, defaults, flattening and the export logic
