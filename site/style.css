@@ -711,3 +711,30 @@ article .prose {
     height: 180px;
   }
 }
+
+.excel-select {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+}
+
+.excel-answer p {
+  margin: 14px 0 0;
+}
+
+.excel-answer ol {
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+
+.excel-answer li {
+  margin: 6px 0;
+}

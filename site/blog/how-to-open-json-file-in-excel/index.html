@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>How to Open a JSON File in Excel (Power Query Steps)</title>
-    <meta name="description" content="Open a JSON file in Excel with Power Query: Get Data, From JSON, turn the list into a table and expand the columns. Plus a quicker route for one-off files." />
+    <title>How to Open a JSON File in Excel (Windows, Mac, Web)</title>
+    <meta name="description" content="Open a JSON file in Excel on Windows, Mac or the web. Pick your version for the steps, see why Excel 2016 has no From JSON, and fix the errors you may get." />
     <link rel="canonical" href="https://projects.halit.org/vue3-json-to-excel/blog/how-to-open-json-file-in-excel/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#42b883" />
@@ -12,7 +12,7 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="vue3-json-to-excel" />
     <meta property="og:title" content="How to open a JSON file in Excel" />
-    <meta property="og:description" content="Open a JSON file in Excel with Power Query: Get Data, From JSON, turn the list into a table and expand the columns. Plus a quicker route for one-off files." />
+    <meta property="og:description" content="Open a JSON file in Excel on Windows, Mac or the web. Pick your version for the steps, see why Excel 2016 has no From JSON, and fix the errors you may get." />
     <meta property="og:url" content="https://projects.halit.org/vue3-json-to-excel/blog/how-to-open-json-file-in-excel/" />
     <meta property="og:image" content="https://projects.halit.org/vue3-json-to-excel/og.png" />
     <meta property="og:image:width" content="1280" />
@@ -27,11 +27,11 @@
     {
       "@type": "BlogPosting",
       "headline": "How to open a JSON file in Excel",
-      "description": "Open a JSON file in Excel with Power Query: Get Data, From JSON, turn the list into a table and expand the columns. Plus a quicker route for one-off files.",
+      "description": "Open a JSON file in Excel on Windows, Mac or the web. Pick your version for the steps, see why Excel 2016 has no From JSON, and fix the errors you may get.",
       "url": "https://projects.halit.org/vue3-json-to-excel/blog/how-to-open-json-file-in-excel/",
       "mainEntityOfPage": "https://projects.halit.org/vue3-json-to-excel/blog/how-to-open-json-file-in-excel/",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-30",
       "inLanguage": "en",
       "image": "https://projects.halit.org/vue3-json-to-excel/og.png",
       "keywords": "how to open json file in excel",
@@ -70,6 +70,51 @@
           "item": "https://projects.halit.org/vue3-json-to-excel/blog/how-to-open-json-file-in-excel/"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can Excel open a JSON file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, but not with a double click. Excel 2019 and later import it through Data, Get Data, From File, From JSON. Excel 2016 and the phone apps can't, so convert the file to .xlsx first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I open a JSON file in Excel on a Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose Data, Get Data (Power Query), select JSON, browse to the file and load it. You need Microsoft 365 and Excel 16.69 or later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is From JSON missing in my Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You probably have Excel 2016 or older. Microsoft's list of data sources leaves JSON empty for Excel 2016. Convert the file to .xlsx, or use a newer Excel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Excel show List or Record instead of my data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Those are nested parts of the JSON. Click the two arrows in the column header to expand them into columns or rows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert JSON to Excel without uploading it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the JSON to Excel converter on this site. It builds the .xlsx file in your browser and sends the data nowhere."
+          }
+        }
+      ]
     }
   ]
 }
@@ -101,81 +146,92 @@
         <header class="hero wrap">
           <p class="crumbs"><a href="/vue3-json-to-excel/">Home</a> › <a href="/vue3-json-to-excel/blog/">Blog</a></p>
           <h1>How to open a JSON file in Excel</h1>
-          <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-27">27 November 2026</time></p>
-          <p class="lead">Excel cannot open a .json file the way it opens a .csv. It imports JSON through Power Query instead, and you shape the data into a table before it lands on a sheet. Here are the steps, and a shorter way when you only need the file once.</p>
+          <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-27">27 November 2026</time> · Updated <time datetime="2026-12-30">30 December 2026</time></p>
+          <p class="lead">Excel can’t open a .json file with a double click. You import it, and the steps depend on your version. Pick yours, or <a href="/vue3-json-to-excel/">convert the file to .xlsx</a> right away.</p>
         </header>
 
+        <section class="wrap" aria-label="Steps for your Excel">
+          <div id="excel-steps"><noscript><p class="tool-hint">The version picker needs JavaScript. The steps for Windows are below.</p></noscript></div>
+        </section>
+
         <section class="wrap prose">
-          <h2>Import JSON with Power Query</h2>
           <p>
-            The steps below are from Excel for Microsoft 365 on Windows. Power Query is built into that version under the
-            <strong>Data</strong> tab, where Microsoft also calls it Get &amp; Transform.
+            These follow Microsoft's pages on <a href="https://support.microsoft.com/en-us/excel/import-data-from-data-sources-power-query">importing data</a>
+            and on <a href="https://support.microsoft.com/en-us/excel/power-query-data-sources-in-excel-versions">data sources by version</a>, read on 30 December 2026.
           </p>
+        </section>
+
+        <section class="wrap prose">
+          <h2>From JSON to a table, step by step</h2>
+          <p>This is the longer version for Excel on Windows.</p>
           <ol>
             <li>Open a blank workbook and go to <strong>Data › Get Data › From File › From JSON</strong>.</li>
-            <li>Pick your .json file and click <strong>Import</strong>. The Power Query Editor opens.</li>
+            <li>Pick your .json file. The Power Query Editor opens.</li>
             <li>
-              If the file is an array, the editor shows a single <em>List</em> with one <em>Record</em> per item. Click
-              <strong>To Table</strong> on the ribbon and confirm with OK. You now have one column, <code>Column1</code>,
-              full of records.
+              Newer versions turn simple JSON into a table by themselves. If you already see columns, skip to step 6.
             </li>
             <li>
-              Click the expand button (two arrows) in the <code>Column1</code> header, tick the fields you want, untick
-              <em>Use original column name as prefix</em> if you want short headers, and click OK.
+              If you see a <em>List</em>, click <strong>To Table</strong> and confirm with OK. If you see a <em>Record</em>,
+              click the <em>List</em> link inside it first, for example next to <code>data</code>.
             </li>
             <li>
-              Columns that still show <em>Record</em> are nested objects. Expand them the same way. Columns that show
-              <em>List</em> are arrays: choose <em>Expand to New Rows</em> for one row per item, or
-              <em>Extract Values</em> to join the items into one cell.
+              Click the two arrows in the <code>Column1</code> header, tick the fields you want and click OK. Untick
+              <em>Use original column name as prefix</em> for short headers.
             </li>
-            <li>Click <strong>Home › Close &amp; Load</strong>. Excel writes the result to a new sheet as a table.</li>
+            <li>Click <strong>Home › Close &amp; Load</strong>. The table lands on a new sheet.</li>
           </ol>
           <p>
-            Many API exports wrap the array in an object, for example <code>{"page": 1, "data": [...]}</code>. Power Query
-            then opens a <em>Record</em> instead of a list. Click the <em>List</em> link next to <code>data</code> to drill
-            into the array, and carry on from step 3.
-          </p>
-          <p>
-            The query remembers the file path. When the JSON file changes, <strong>Data › Refresh All</strong> reads it
-            again and rebuilds the table, which is the main reason to use Power Query for a file you get every week.
+            The workbook remembers where the file is. When the JSON changes, click <strong>Data › Refresh All</strong> to read it again.
           </p>
         </section>
 
         <section class="wrap prose">
-          <h2>The quicker way: convert the file to .xlsx first</h2>
+          <h2>When something goes wrong</h2>
+          <h3>From JSON is not in the menu</h3>
           <p>
-            For a file you only need to look at once, expanding columns by hand is slow. The
-            <a href="/vue3-json-to-excel/">JSON to Excel converter</a> on this site does the flattening in one step:
+            Your Excel is probably 2016 or older. Many guides say 2016 works, but Microsoft's table leaves JSON empty for it.
+            <a href="/vue3-json-to-excel/">Convert the file to .xlsx</a> instead.
           </p>
-          <ol>
-            <li>Upload the .json file or paste its contents.</li>
-            <li>Check the preview table. Each object in the array is one row. If your file is one object with a list inside, the list becomes the rows.</li>
-            <li>Click <strong>Download .xlsx</strong> and open the file in Excel, LibreOffice Calc or Google Sheets.</li>
-          </ol>
+          <h3>A column says Record or List</h3>
           <p>
-            Nested objects become dotted columns, so <code>{"shipping": {"city": "Berlin"}}</code> lands in a
-            <code>shipping.city</code> column. A list of plain values goes into one cell as JSON text, for example
-            <code>["keyboard","mouse"]</code>. The file is built in your browser and is not uploaded anywhere.
+            That part of the JSON is nested. Click the two arrows in the column header. For a list, choose
+            <strong>Expand to New Rows</strong> for one row per item, or <strong>Extract Values</strong> to keep them in one cell.
+            The <a href="/vue3-json-to-excel/blog/nested-json-to-excel/">nested JSON guide</a> shows both.
           </p>
+          <h3>Excel says it can't connect</h3>
           <p>
-            Lists of objects can become rows too: tick <em>One row per list item</em> above the table, and each list gets its own
-            sheet. In Power Query the same step is called <em>Expand to New Rows</em>. The
-            <a href="/vue3-json-to-excel/blog/nested-json-to-excel/">nested JSON guide</a> compares both layouts.
+            <a href="https://learn.microsoft.com/en-us/power-query/connectors/json">Microsoft's connector page</a> gives two causes: the file
+            is not valid JSON, or it is JSON Lines, with one object per line. Paste it into the
+            <a href="/vue3-json-to-excel/">converter</a> to see where the error is. If the file has comments, the
+            <a href="/vue3-json-to-excel/blog/json-comments/">comment remover</a> takes them out. For JSON Lines, use the
+            <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a>.
           </p>
         </section>
 
         <section class="wrap prose">
-          <h2>Which one to use</h2>
-          <ul>
-            <li><strong>Power Query</strong> when the same JSON file comes back with new data and you want to refresh.</li>
-            <li><strong>The converter</strong> when the file has several lists and each one should be a sheet, as in a GSTR-1 file.</li>
-            <li><strong>The converter</strong> for a one-off look at a file, or when your Excel has no From JSON entry.</li>
-            <li><strong>The converter</strong> when the data should not pass through any online service: it runs locally in the page.</li>
-          </ul>
+          <h2>Import or convert?</h2>
           <p>
-            If Excel shows an error on import, the file may not be valid JSON. Paste it into the converter: it prints the
-            parser's message, which usually points at a trailing comma or a missing quote.
+            <strong>Import</strong> when the same file comes back with new data. One click on Refresh All updates the sheet.
           </p>
+          <p>
+            <strong>Convert</strong> when you need the file once, or when it holds several lists and each should be a sheet. The
+            <a href="/vue3-json-to-excel/">JSON to Excel converter</a> runs in your browser and uploads nothing. Nested fields become columns,
+            so <code>{"shipping": {"city": "Berlin"}}</code> lands in <code>shipping.city</code>.
+          </p>
+        </section>
+
+        <section class="wrap prose">
+          <h2>Questions</h2>
+          <h3>Can Excel open a JSON file?</h3>
+          <p>Yes, but not with a double click. Excel 2019 and later import it through Data, Get Data, From File, From JSON. Excel 2016 and the phone apps can't, so convert the file to .xlsx first.</p>
+          <h3>How do I open a JSON file in Excel on a Mac?</h3>
+          <p>Choose Data, Get Data (Power Query), select JSON, browse to the file and load it. You need Microsoft 365 and Excel 16.69 or later.</p>
+          <h3>Why is From JSON missing in my Excel?</h3>
+          <p>You probably have Excel 2016 or older. Microsoft's list of data sources leaves JSON empty for Excel 2016. Convert the file to .xlsx, or use a newer Excel.</p>
+          <h3>Why does Excel show List or Record instead of my data?</h3>
+          <p>Those are nested parts of the JSON. Click the two arrows in the column header to expand them into columns or rows.</p>
+          <h3>How do I convert JSON to Excel without uploading it?</h3>
+          <p>Use the JSON to Excel converter on this site. It builds the .xlsx file in your browser and sends the data nowhere.</p>
         </section>
       </article>
       <section class="wrap prose related">
@@ -213,5 +269,6 @@
         <p>Made by <a href="https://halit.org">Halit Sever</a>. Spreadsheets are written by <a href="https://sheetjs.com">SheetJS</a>.</p>
       </div>
     </footer>
+    <script type="module" src="/excel-steps.js"></script>
   </body>
 </html>
