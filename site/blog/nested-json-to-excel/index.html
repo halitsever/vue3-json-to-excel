@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nested JSON to Excel: Objects and Arrays as Columns</title>
-    <meta name="description" content="A sheet is flat and JSON is not. How nested objects become dotted columns, the two ways to handle arrays, and how to get the nested JSON back from Excel." />
+    <title>Nested JSON to Excel: Flatten It or Split It into Sheets</title>
+    <meta name="description" content="Turn nested JSON into an Excel file: one row per record, one row per list item, or linked sheets. Plus a nested JSON example and code to flatten it." />
     <link rel="canonical" href="https://projects.halit.org/vue3-json-to-excel/blog/nested-json-to-excel/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#42b883" />
 
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="vue3-json-to-excel" />
-    <meta property="og:title" content="Nested JSON to Excel: how objects and arrays become columns" />
-    <meta property="og:description" content="A sheet is flat and JSON is not. How nested objects become dotted columns, the two ways to handle arrays, and how to get the nested JSON back from Excel." />
+    <meta property="og:title" content="Nested JSON to Excel: three layouts, with an example" />
+    <meta property="og:description" content="Turn nested JSON into an Excel file: one row per record, one row per list item, or linked sheets. Plus a nested JSON example and code to flatten it." />
     <meta property="og:url" content="https://projects.halit.org/vue3-json-to-excel/blog/nested-json-to-excel/" />
     <meta property="og:image" content="https://projects.halit.org/vue3-json-to-excel/og.png" />
     <meta property="og:image:width" content="1280" />
@@ -26,12 +26,12 @@
   "@graph": [
     {
       "@type": "BlogPosting",
-      "headline": "Nested JSON to Excel: how objects and arrays become columns",
-      "description": "A sheet is flat and JSON is not. How nested objects become dotted columns, the two ways to handle arrays, and how to get the nested JSON back from Excel.",
+      "headline": "Nested JSON to Excel: three layouts, with an example",
+      "description": "Turn nested JSON into an Excel file: one row per record, one row per list item, or linked sheets. Plus a nested JSON example and code to flatten it.",
       "url": "https://projects.halit.org/vue3-json-to-excel/blog/nested-json-to-excel/",
       "mainEntityOfPage": "https://projects.halit.org/vue3-json-to-excel/blog/nested-json-to-excel/",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-26",
+      "dateModified": "2027-01-01",
       "inLanguage": "en",
       "image": "https://projects.halit.org/vue3-json-to-excel/og.png",
       "keywords": "nested json to excel",
@@ -66,8 +66,45 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Nested JSON to Excel: how objects and arrays become columns",
+          "name": "Nested JSON to Excel: three layouts, with an example",
           "item": "https://projects.halit.org/vue3-json-to-excel/blog/nested-json-to-excel/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is nested JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JSON where a value is itself an object or a list, such as an address inside a customer, or items inside an order."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert nested JSON to Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste it into the box on this page, choose a layout and press Download .xlsx. In Excel itself you can use Data > Get Data > From File > From JSON and expand the columns."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Excel show [Record] or [List] instead of my data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Power Query has loaded the outer level only. Click the button with two arrows in the column header to expand it. For a list, choose Expand to New Rows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can one JSON file become several sheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. With \"Separate sheets, linked by ID\" every list gets its own sheet, and each row carries the ID of the record it came from."
+          }
         }
       ]
     }
@@ -100,82 +137,132 @@
       <article>
         <header class="hero wrap">
           <p class="crumbs"><a href="/vue3-json-to-excel/">Home</a> › <a href="/vue3-json-to-excel/blog/">Blog</a></p>
-          <h1>Nested JSON to Excel: how objects and arrays become columns</h1>
-          <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-27">27 November 2026</time></p>
-          <p class="lead">A worksheet is a grid, while JSON can nest objects inside objects and lists inside both. Any JSON to Excel conversion has to decide what to do with that nesting. Here are the usual options and what each one costs.</p>
+          <h1>Nested JSON to Excel: three layouts, with an example</h1>
+          <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-27">27 November 2026</time>, updated <time datetime="2027-01-01">1 January 2027</time></p>
+          <p class="lead">A sheet is a grid. JSON can hold objects and lists inside each other. Paste yours, choose how the lists should look, and download the Excel file.</p>
         </header>
 
-        <section class="wrap prose">
-          <h2>What goes wrong without flattening</h2>
+        <section class="wrap" aria-label="Tool">
+          <div id="converter">
+            <noscript><p class="tool-status is-error">This tool needs JavaScript to run.</p></noscript>
+          </div>
+        </section>
+
+        <section class="wrap prose" id="layouts">
+          <h2>Which layout should you choose?</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Layout</th><th>Good for</th><th>Watch out</th></tr></thead>
+              <tbody>
+                <tr><td>One row per record</td><td>A quick look, one line per order</td><td>A list stays as text in one cell</td></tr>
+                <tr><td>One row per list item</td><td>Filters and pivot tables on the items</td><td>Order fields repeat, so their sum is too high</td></tr>
+                <tr><td>Separate sheets</td><td>Bigger data, correct sums</td><td>You look up the order by its ID</td></tr>
+              </tbody>
+            </table>
+          </div>
           <p>
-            SheetJS, the library most JavaScript tools use to write Excel files, maps each key of an object to a column.
-            When a value is itself an object or an array, it cannot put it in a cell. With SheetJS 0.20.3 this record:
+            In the sample above, order 1001 has two items. With one row per item its total of 87.30 appears twice, and a sum
+            over the column gives 363.60 instead of 276.30. With separate sheets every total is there once.
           </p>
-          <pre><code>{ &quot;id&quot;: 1, &quot;shipping&quot;: { &quot;city&quot;: &quot;Berlin&quot; }, &quot;items&quot;: [&quot;k&quot;, &quot;m&quot;] }</code></pre>
+          <p>To bring the customer next to an item on the linked sheets, use this in the <code>items</code> sheet, with the ID in column A:</p>
+          <pre><code>=XLOOKUP(A2, records!A:A, records!B:B)</code></pre>
+          <p>Two lists in the same record get two sheets in the second layout too. Side by side they would look like pairs that don't exist.</p>
+        </section>
+
+        <section class="wrap prose" id="example">
+          <h2>Nested JSON example</h2>
+          <p>Nested means that a value is itself an object or a list. This order has an address inside a customer, and a list of items:</p>
+          <pre><code>{
+  &quot;id&quot;: 1001,
+  &quot;customer&quot;: { &quot;name&quot;: &quot;Ada&quot;, &quot;address&quot;: { &quot;city&quot;: &quot;Berlin&quot; } },
+  &quot;items&quot;: [
+    { &quot;sku&quot;: &quot;LMP-1&quot;, &quot;qty&quot;: 2 },
+    { &quot;sku&quot;: &quot;CBL-3&quot;, &quot;qty&quot;: 1 }
+  ]
+}</code></pre>
+          <p>You read it one level at a time, from the outside in:</p>
+          <pre><code>data.customer.address.city        // Berlin, JavaScript
+data.items[1].sku                 // CBL-3</code></pre>
+          <pre><code>data[&quot;customer&quot;][&quot;address&quot;][&quot;city&quot;]   # Berlin, Python
+data[&quot;items&quot;][1][&quot;sku&quot;]               # CBL-3</code></pre>
           <p>
-            gives a sheet with the headers <code>id</code>, <code>shipping</code> and <code>items</code>, and the last two
-            cells empty. No error, just missing data. That is why the
-            <a href="/vue3-json-to-excel/">JSON to Excel converter</a> on this site flattens every record before it hands it
-            to SheetJS.
+            For a long file, the <a href="/vue3-json-to-excel/json-path-finder/">JSON path finder</a> writes these lines for
+            you: click a value and copy its path. More files to practice with are in
+            <a href="/vue3-json-to-excel/blog/sample-json-files/">sample JSON files</a>.
           </p>
         </section>
 
-        <section class="wrap prose">
-          <h2>Nested objects: dotted column names</h2>
+        <section class="wrap prose" id="flatten">
+          <h2>Flatten nested JSON in code</h2>
           <p>
-            An object inside a record has a fixed set of keys, so each key can become a column. The path is joined with
-            dots:
+            Flattening turns every path into one key: <code>customer.address.city</code>. This page does that for objects in
+            all three layouts. The two functions below also number the list items, as in <code>items.0.sku</code>.
           </p>
-          <pre><code>{ &quot;order&quot;: 1001, &quot;shipping&quot;: { &quot;city&quot;: &quot;Berlin&quot;, &quot;country&quot;: &quot;DE&quot; } }
-
-order | shipping.city | shipping.country
-1001  | Berlin        | DE</code></pre>
+          <h3>JavaScript</h3>
+          <pre><code>function flatten(value, path = &quot;&quot;, out = {}) {
+  if (value !== null &amp;&amp; typeof value === &quot;object&quot; &amp;&amp; Object.keys(value).length) {
+    for (const key of Object.keys(value)) flatten(value[key], path ? `${path}.${key}` : key, out);
+  } else {
+    out[path] = value;
+  }
+  return out;
+}</code></pre>
+          <h3>Python</h3>
+          <pre><code>def flatten(value, path=&quot;&quot;):
+    if isinstance(value, dict) and value:
+        pairs = value.items()
+    elif isinstance(value, list) and value:
+        pairs = enumerate(value)
+    else:
+        return {path: value}
+    out = {}
+    for key, item in pairs:
+        out.update(flatten(item, f&quot;{path}.{key}&quot; if path else str(key)))
+    return out</code></pre>
           <p>
-            This works at any depth: <code>{"a": {"b": {"c": 1}}}</code> becomes a column <code>a.b.c</code>. It is
-            also what <code>pandas.json_normalize</code> does in Python by default, so dotted headers are a common
-            convention.
+            With pandas, <a href="https://pandas.pydata.org/docs/reference/api/pandas.json_normalize.html">json_normalize</a>
+            makes the dotted columns, and <code>record_path</code> gives one row per item:
           </p>
-        </section>
-
-        <section class="wrap prose">
-          <h2>Arrays: one cell, or one row per item</h2>
-          <p>Arrays are harder because their length changes from record to record. There are two reasonable layouts.</p>
-          <h3>Keep the array in one cell</h3>
+          <pre><code>pd.json_normalize(orders, record_path=&quot;items&quot;, meta=[&quot;id&quot;, [&quot;customer&quot;, &quot;name&quot;]])</code></pre>
+          <h3>jq</h3>
+          <p>One CSV line per item, with the order number in front:</p>
+          <pre><code>jq -r &#x27;.[] | .id as $id | .items[] | [$id, .sku, .qty] | @csv&#x27; orders.json</code></pre>
+          <h3>SheetJS</h3>
           <p>
-            The converter writes an array of plain values as JSON text, so <code>["keyboard","mouse"]</code> sits in the
-            <code>items</code> cell. You keep one row per record and lose nothing, but you cannot filter on a single item
-            in Excel.
-          </p>
-          <h3>One row per array item</h3>
-          <p>
-            Repeat the parent fields on every row, once per item. For a list of objects, the
-            <a href="/vue3-json-to-excel/">JSON to Excel converter</a> does this when you tick <em>One row per list item</em>.
-            Power Query's <em>Expand to New Rows</em> does it in Excel. In JavaScript you can do it before converting:
-          </p>
-          <pre><code>const rows = orders.flatMap(({ items, ...order }) =&gt;
-  items.length ? items.map((item) =&gt; ({ ...order, item })) : [{ ...order, item: null }]
-);</code></pre>
-          <p>
-            With the <a href="/vue3-json-to-excel/samples/orders.json">sample orders</a> this turns 3 orders into 4 rows:
-            two for order 1001, one each for 1002 and 1003. The empty-array case keeps order 1003 with an empty
-            <code>item</code> instead of dropping it. Keep in mind that totals now repeat, so summing the
-            <code>total</code> column counts order 1001 twice.
-          </p>
-          <h3>Two sheets</h3>
-          <p>
-            For larger data, a third layout is a sheet of orders and a separate sheet of items that carries the order
-            number, like two database tables. Sums stay correct, and you join them with XLOOKUP when you need both.
+            <code>json_to_sheet</code> doesn't flatten. With SheetJS 0.20.3, a field that holds an object or a list gets a
+            header and an empty cell, without an error. Flatten the records first.
           </p>
         </section>
 
-        <section class="wrap prose">
-          <h2>Getting nested JSON back from Excel</h2>
+        <section class="wrap prose" id="excel">
+          <h2>Nested JSON in Excel without a converter</h2>
           <p>
-            Dotted headers and JSON text cells can be reversed. The <a href="/vue3-json-to-excel/excel-to-json/">Excel to
-            JSON converter</a> has an option that turns <code>shipping.city</code> back into
-            <code>{"shipping": {"city": ...}}</code> and parses cells that hold JSON arrays or objects. A file made by
-            the JSON to Excel converter comes back with the same structure, as long as nobody renamed the headers.
+            Power Query can do it: <strong>Data &gt; Get Data &gt; From File &gt; From JSON</strong>. Columns that show
+            <code>[Record]</code> or <code>[List]</code> are still folded. Click the two arrows in the header, and choose
+            <strong>Expand to New Rows</strong> for a list.
+            <a href="/vue3-json-to-excel/blog/how-to-open-json-file-in-excel/">Open a JSON file in Excel</a> has every step.
           </p>
+        </section>
+
+        <section class="wrap prose" id="back">
+          <h2>From Excel back to nested JSON</h2>
+          <p>
+            The <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON converter</a> has an option that turns the column
+            <code>customer.city</code> back into <code>{"customer": {"city": ...}}</code>. It works for files in the first
+            layout, as long as nobody renamed the headers. It doesn't join separate sheets.
+          </p>
+        </section>
+
+        <section class="wrap prose" id="faq">
+          <h2>FAQ</h2>
+          <h3>What is nested JSON?</h3>
+          <p>JSON where a value is itself an object or a list, such as an address inside a customer, or items inside an order.</p>
+          <h3>How do I convert nested JSON to Excel?</h3>
+          <p>Paste it into the box on this page, choose a layout and press Download .xlsx. In Excel itself you can use Data &gt; Get Data &gt; From File &gt; From JSON and expand the columns.</p>
+          <h3>Why does Excel show [Record] or [List] instead of my data?</h3>
+          <p>Power Query has loaded the outer level only. Click the button with two arrows in the column header to expand it. For a list, choose Expand to New Rows.</p>
+          <h3>Can one JSON file become several sheets?</h3>
+          <p>Yes. With "Separate sheets, linked by ID" every list gets its own sheet, and each row carries the ID of the record it came from.</p>
         </section>
       </article>
       <section class="wrap prose related">
@@ -200,6 +287,7 @@ order | shipping.city | shipping.country
           <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a> ·
           <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a> ·
           <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a> ·
+          <a href="/vue3-json-to-excel/json-path-finder/">JSON path finder</a> ·
           <a href="/vue3-json-to-excel/xml-to-csv/">XML to CSV</a> ·
           <a href="/vue3-json-to-excel/html-table-converter/">HTML tables</a> ·
           <a href="/vue3-json-to-excel/csv-maker/">CSV maker</a> ·
@@ -213,5 +301,6 @@ order | shipping.city | shipping.country
         <p>Made by <a href="https://halit.org">Halit Sever</a>. Spreadsheets are written by <a href="https://sheetjs.com">SheetJS</a>.</p>
       </div>
     </footer>
+    <script type="module" src="/nested-layouts.js"></script>
   </body>
 </html>

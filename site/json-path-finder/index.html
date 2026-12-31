@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JSON Path Finder: Click a Value, Copy Its Path</title>
+    <meta name="description" content="Paste JSON, click a value or search for a key, and copy its path as JSONPath, JavaScript, Python, jq or PostgreSQL. Runs in your browser, nothing is uploaded." />
+    <link rel="canonical" href="https://projects.halit.org/vue3-json-to-excel/json-path-finder/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#42b883" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="vue3-json-to-excel" />
+    <meta property="og:title" content="JSON path finder" />
+    <meta property="og:description" content="Paste JSON, click a value or search for a key, and copy its path as JSONPath, JavaScript, Python, jq or PostgreSQL. Runs in your browser, nothing is uploaded." />
+    <meta property="og:url" content="https://projects.halit.org/vue3-json-to-excel/json-path-finder/" />
+    <meta property="og:image" content="https://projects.halit.org/vue3-json-to-excel/og.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="vue3-json-to-excel: a Vue 3 component that downloads JSON as an Excel file" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "JSON path finder",
+      "url": "https://projects.halit.org/vue3-json-to-excel/json-path-finder/",
+      "description": "Paste JSON, click a value or search for a key, and copy its path as JSONPath, JavaScript, Python, jq or PostgreSQL. Runs in your browser, nothing is uploaded.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "jobTitle": "Developer",
+        "url": "https://halit.org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I find the path of a value in JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste the JSON into the box above and click the value, or type its key into the search field. The path appears below in six notations, each with a copy button."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does $ mean in a JSON path?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It stands for the whole document. $.orders[0].id means: start at the top, open orders, take the first item, read id."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I write a key with a space or a dash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In brackets and quotes: $['zip code'] in JSONPath, data[\"zip code\"] in JavaScript and Python, .[\"zip code\"] in jq."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get a field from every item of an array?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a star instead of the number: $.orders[*].id in JSONPath, or .orders[].id in jq. The page shows both when your path goes through an array."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my JSON uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The page reads it in your browser. Nothing is sent to a server."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/vue3-json-to-excel/">
+          <img src="/favicon.svg" width="24" height="24" alt="" />
+          vue3-json-to-excel
+        </a>
+        <nav aria-label="Sections">
+          <a href="/vue3-json-to-excel/">JSON to Excel</a>
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a>
+          <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a>
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a>
+          <a href="/vue3-json-to-excel/blog/">Blog</a>
+          <a href="/vue3-json-to-excel/#vue-3">Vue 3 component</a>
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <h1>Find the path to any value in your JSON</h1>
+        <p class="lead">
+          Paste JSON and click a value, or search for its key. You get the path for JSONPath, JavaScript, Python, jq and PostgreSQL. Your data stays in the browser.
+        </p>
+      </section>
+
+      <section class="wrap" aria-label="Tool">
+        <div id="converter">
+          <noscript><p class="tool-status is-error">This tool needs JavaScript to run.</p></noscript>
+        </div>
+      </section>
+
+      <section class="wrap prose" id="read">
+        <h2>How to read a JSON path</h2>
+        <p>
+          A path is the way from the top of the file to one value. Each step is either a key of an object or a position in
+          an array. Positions start at 0. So <code>$.orders[0].items[1].sku</code> reads: the first order, its second
+          item, the field <code>sku</code>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Part</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>$</code></td><td>The whole document</td></tr>
+              <tr><td><code>.name</code></td><td>The key <code>name</code></td></tr>
+              <tr><td><code>['zip code']</code></td><td>A key with a space, a dash or another sign</td></tr>
+              <tr><td><code>[0]</code></td><td>The first item</td></tr>
+              <tr><td><code>[*]</code></td><td>Every item</td></tr>
+              <tr><td><code>..sku</code></td><td>Every <code>sku</code>, at any depth</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          JSONPath has been a standard since 2024, <a href="https://www.rfc-editor.org/rfc/rfc9535.html">RFC 9535</a>, and
+          this page writes paths by its rules. Many tools are older than that. If yours rejects a path, check its own
+          manual for filters and quotes first.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="languages">
+        <h2>The same path in JavaScript, Python, jq and SQL</h2>
+        <h3>JavaScript</h3>
+        <p>
+          <code>data.orders[0].customer["zip code"]</code> stops with a TypeError when <code>customer</code> is missing.
+          With <code>?.</code> before each step you get <code>undefined</code> instead.
+        </p>
+        <h3>Python</h3>
+        <p>
+          <code>json.load</code> gives dictionaries and lists, so every step goes in brackets. A missing key raises
+          <code>KeyError</code>, a missing position <code>IndexError</code>. For a key that is not always there, use
+          <code>.get("name")</code>. <a href="/vue3-json-to-excel/blog/read-json-file-python/">Reading a JSON file in
+          Python</a> has the rest.
+        </p>
+        <h3>jq</h3>
+        <p>
+          jq writes the document as a dot. The command here is quoted for macOS and Linux shells. In Windows PowerShell and
+          the command prompt, quotes work differently, so put the part between the quotes in a file and run
+          <code>jq -f filter.jq data.json</code>.
+        </p>
+        <h3>PostgreSQL</h3>
+        <p>
+          <code>-&gt;</code> returns JSON and <code>-&gt;&gt;</code> returns text. That is why the last arrow is different
+          for a plain value. Replace <code>data</code> with the name of your column. A missing key gives
+          <code>NULL</code>, not an error.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="wrong">
+        <h2>The path is right, but nothing comes back</h2>
+        <ul>
+          <li><strong>The list is one level lower.</strong> Many APIs wrap the records: <code>data.results[0]</code>, not <code>data[0]</code>.</li>
+          <li><strong>Capital letters count.</strong> <code>userId</code> and <code>userid</code> are two keys.</li>
+          <li><strong>The value is JSON inside a string.</strong> If you see <code>"{\"id\":1}"</code> with backslashes, parse that text once more before you go deeper.</li>
+          <li><strong>The key has a dot in it.</strong> <code>$['app.name']</code> is one key. <code>$.app.name</code> is two steps.</li>
+          <li><strong>The file has comments or trailing commas.</strong> Then it isn't valid JSON. <a href="/vue3-json-to-excel/blog/json-comments/">Remove the comments</a> first.</li>
+        </ul>
+        <p>
+          Do you need all the values in a table, not only one path? <a href="/vue3-json-to-excel/blog/nested-json-to-excel/">Nested
+          JSON to Excel</a> shows three ways to lay it out. For a file with one JSON object per line there is the
+          <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a>.
+        </p>
+      </section>
+
+      <section class="wrap prose" id="faq">
+        <h2>FAQ</h2>
+        <h3>How do I find the path of a value in JSON?</h3>
+        <p>Paste the JSON into the box above and click the value, or type its key into the search field. The path appears below in six notations, each with a copy button.</p>
+        <h3>What does $ mean in a JSON path?</h3>
+        <p>It stands for the whole document. $.orders[0].id means: start at the top, open orders, take the first item, read id.</p>
+        <h3>How do I write a key with a space or a dash?</h3>
+        <p>In brackets and quotes: $['zip code'] in JSONPath, data["zip code"] in JavaScript and Python, .["zip code"] in jq.</p>
+        <h3>How do I get a field from every item of an array?</h3>
+        <p>Use a star instead of the number: $.orders[*].id in JSONPath, or .orders[].id in jq. The page shows both when your path goes through an array.</p>
+        <h3>Is my JSON uploaded?</h3>
+        <p>No. The page reads it in your browser. Nothing is sent to a server.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>
+          <a href="/vue3-json-to-excel/">JSON to Excel</a> ·
+          <a href="/vue3-json-to-excel/excel-to-json/">Excel to JSON</a> ·
+          <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV</a> ·
+          <a href="/vue3-json-to-excel/jsonl-viewer/">JSONL viewer</a> ·
+          <a href="/vue3-json-to-excel/json-path-finder/">JSON path finder</a> ·
+          <a href="/vue3-json-to-excel/xml-to-csv/">XML to CSV</a> ·
+          <a href="/vue3-json-to-excel/html-table-converter/">HTML tables</a> ·
+          <a href="/vue3-json-to-excel/csv-maker/">CSV maker</a> ·
+          <a href="/vue3-json-to-excel/markdown-table-generator/">Markdown tables</a> ·
+          <a href="/vue3-json-to-excel/slack-markdown/">Slack Markdown</a> ·
+          <a href="/vue3-json-to-excel/blog/">Blog</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel">GitHub</a> ·
+          <a href="https://www.npmjs.com/package/vue3-json-to-excel">npm</a> ·
+          <a href="https://github.com/halitsever/vue3-json-to-excel/blob/main/LICENSE">MIT License</a>
+        </p>
+        <p>Made by <a href="https://halit.org">Halit Sever</a>. Excel files are written by <a href="https://sheetjs.com">SheetJS</a>.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/json-path-finder.js"></script>
+  </body>
+</html>
