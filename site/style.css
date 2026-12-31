@@ -738,3 +738,119 @@ article .prose {
 .excel-answer li {
   margin: 6px 0;
 }
+
+/* JSON path finder */
+.path-tool textarea,
+.path-list {
+  height: 340px;
+}
+.path-search input {
+  flex: 1 1 140px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.path-list {
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  list-style: none;
+}
+.path-list button {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 13px/1.6 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  text-align: left;
+  cursor: pointer;
+}
+.path-list button:hover {
+  background: var(--panel);
+}
+.path-list button[aria-pressed='true'] {
+  background: var(--code-bg);
+  box-shadow: inset 3px 0 var(--green);
+}
+.path-list button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+.path-key {
+  flex: none;
+  max-width: 70%;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.path-value {
+  min-width: 0;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.path-result {
+  grid-column: 1 / -1;
+}
+.path-result dl {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.path-result dl > div {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: center;
+}
+.path-result dt {
+  color: var(--muted);
+  font-size: 14px;
+}
+.path-result dd {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+}
+.path-result code {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--bg);
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+.path-result .btn {
+  min-height: 38px;
+}
+@media (max-width: 820px) {
+  .path-tool textarea {
+    height: 200px;
+  }
+  .path-list {
+    height: 260px;
+  }
+  .path-result dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* nested JSON layouts */
+.layouts .tool-targets {
+  margin-top: 16px;
+}
