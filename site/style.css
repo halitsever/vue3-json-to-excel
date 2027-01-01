@@ -854,3 +854,35 @@ article .prose {
 .layouts .tool-targets {
   margin-top: 16px;
 }
+
+.csv-script {
+  gap: 14px;
+}
+.csv-script > * {
+  margin: 0;
+}
+.csv-script .tool-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+.csv-script .tool-options > * {
+  margin: 0;
+}
+.csv-script textarea {
+  min-height: 150px;
+}
+.csv-script pre {
+  max-height: 380px;
+  padding: 14px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.csv-script pre code {
+  font-size: inherit;
+}

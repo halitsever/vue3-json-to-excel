@@ -21,6 +21,7 @@ vue3-json-to-excel is a small npm package: one Vue 3 component that Vue apps use
 - `site/json-tables.mjs` turns nested lists into rows and sheets for the converter page only. The npm component does not have this, so say so when you document it.
 - `site/jsonl.mjs` checks JSONL line by line for the viewer page and is covered by `test/jsonl.test.mjs`. It is not part of the npm package.
 - `site/json-path.mjs` writes paths for the JSON path finder (`test/json-path.test.mjs`), and `site/linked-tables.mjs` splits lists into linked sheets for the nested JSON post (`test/linked-tables.test.mjs`). They are not part of the npm package.
+- `site/csv-script.mjs` writes the Python, Node.js and jq scripts on the JSON to CSV post (`test/csv-script.test.mjs` runs them). It is not part of the npm package.
 - `site/xml.mjs` turns XML into rows and rows into XML for the XML to CSV page and is covered by `test/xml.test.mjs`. It is not part of the npm package.
 - `site/html-table.mjs` reads HTML tables for the HTML table converter and is covered by `test/html-table.test.mjs`. It is not part of the npm package.
 - `site/tables.mjs` reads and writes CSV and Markdown tables for the CSV maker and Markdown table pages and is covered by `test/tables.test.mjs`. It is not part of the npm package.

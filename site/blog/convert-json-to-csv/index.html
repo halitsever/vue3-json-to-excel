@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>How to Convert JSON to CSV (and When Excel Is Better)</title>
-    <meta name="description" content="Convert JSON to CSV three ways: save the converted sheet from Excel, use SheetJS in JavaScript, or run jq. Plus what CSV loses compared to an .xlsx file." />
+    <title>How to Convert JSON to CSV: Python, Node.js or jq Script</title>
+    <meta name="description" content="Paste a few records of your JSON and copy a script that turns the file into CSV. Python, Node.js or jq, with nested objects, missing fields and JSON Lines." />
     <link rel="canonical" href="https://projects.halit.org/vue3-json-to-excel/blog/convert-json-to-csv/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#42b883" />
 
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="vue3-json-to-excel" />
-    <meta property="og:title" content="How to convert JSON to CSV" />
-    <meta property="og:description" content="Convert JSON to CSV three ways: save the converted sheet from Excel, use SheetJS in JavaScript, or run jq. Plus what CSV loses compared to an .xlsx file." />
+    <meta property="og:title" content="Convert JSON to CSV with a script made for your file" />
+    <meta property="og:description" content="Paste a few records of your JSON and copy a script that turns the file into CSV. Python, Node.js or jq, with nested objects, missing fields and JSON Lines." />
     <meta property="og:url" content="https://projects.halit.org/vue3-json-to-excel/blog/convert-json-to-csv/" />
     <meta property="og:image" content="https://projects.halit.org/vue3-json-to-excel/og.png" />
     <meta property="og:image:width" content="1280" />
@@ -26,12 +26,12 @@
   "@graph": [
     {
       "@type": "BlogPosting",
-      "headline": "How to convert JSON to CSV",
-      "description": "Convert JSON to CSV three ways: save the converted sheet from Excel, use SheetJS in JavaScript, or run jq. Plus what CSV loses compared to an .xlsx file.",
+      "headline": "Convert JSON to CSV with a script made for your file",
+      "description": "Paste a few records of your JSON and copy a script that turns the file into CSV. Python, Node.js or jq, with nested objects, missing fields and JSON Lines.",
       "url": "https://projects.halit.org/vue3-json-to-excel/blog/convert-json-to-csv/",
       "mainEntityOfPage": "https://projects.halit.org/vue3-json-to-excel/blog/convert-json-to-csv/",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2027-01-01",
       "inLanguage": "en",
       "image": "https://projects.halit.org/vue3-json-to-excel/og.png",
       "keywords": "convert json to csv",
@@ -66,8 +66,23 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "How to convert JSON to CSV",
+          "name": "Convert JSON to CSV with a script made for your file",
           "item": "https://projects.halit.org/vue3-json-to-excel/blog/convert-json-to-csv/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert a JSON file to CSV without uploading it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Run a script on your own computer, like the one on this page, or use the JSON to CSV converter, which works inside the browser." }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to nested JSON in a CSV file?",
+          "acceptedAnswer": { "@type": "Answer", "text": "CSV has one table and no levels. The scripts turn a nested object into a column with a dot in its name, join simple lists with a semicolon and keep lists of objects as JSON text in one cell." }
         }
       ]
     }
@@ -98,11 +113,22 @@
       <article>
         <header class="hero wrap">
           <p class="crumbs"><a href="/vue3-json-to-excel/">Home</a> › <a href="/vue3-json-to-excel/blog/">Blog</a></p>
-          <h1>How to convert JSON to CSV</h1>
-          <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-27">27 November 2026</time></p>
-          <p class="lead">CSV is the simplest table format there is, which is both its strength and its problem. Below are three ways to turn a JSON array into CSV, and the cases where an .xlsx file is the safer choice.</p>
-          <p>For a quick conversion without code, the <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV converter</a> on this site does it in the browser and lets you pick a comma, semicolon or tab delimiter.</p>
+          <h1>Convert JSON to CSV with a script made for your file</h1>
+          <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-27">27 November 2026</time>, updated <time datetime="2027-01-01">1 January 2027</time></p>
+          <p class="lead">Paste a few records and copy a script that turns the whole file into CSV. It finds the list of rows, flattens nested objects and keeps fields that only some records have.</p>
+          <p>For a quick conversion without code, the <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV converter</a> on this site does it in the browser and lets you pick a comma, semicolon or tab delimiter. A script is better for large files, private data and work you repeat.</p>
         </header>
+
+        <section class="wrap">
+          <div id="converter"></div>
+        </section>
+
+        <section class="wrap prose">
+          <p>
+            What you paste stays in your browser. All three scripts were run on flat, nested, single-record and JSON Lines files with
+            three separators, using Python 3.9, Node.js 26 and jq 1.7, and each wrote the same table as the preview.
+          </p>
+        </section>
 
         <section class="wrap prose">
           <h2>CSV or Excel?</h2>
@@ -163,19 +189,46 @@ Bob,</code></pre>
         </section>
 
         <section class="wrap prose">
-          <h2>3. The command line with jq</h2>
+          <h2>3. PowerShell on Windows, for flat data</h2>
+          <pre><code>Get-Content data.json -Raw | ConvertFrom-Json | Export-Csv data.csv -NoTypeInformation</code></pre>
           <p>
-            For a flat array of objects, <a href="https://jqlang.org">jq</a> can write CSV in one line. It takes the keys of
-            the first object as the header and prints each record in that order:
+            This needs no extra program, but it has a catch. Microsoft's
+            <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv">Export-Csv page</a>
+            says the columns come from the first object, so a field that appears only in later records is lost. Nested objects do not
+            become columns either. This command comes from the documentation and was not run for this guide.
           </p>
-          <pre><code>jq -r &#x27;(.[0] | keys_unsorted) as $k | $k, (.[] | [.[$k[]]]) | @csv&#x27; people.json</code></pre>
-          <p>For a file with two people this prints:</p>
-          <pre><code>&quot;name&quot;,&quot;city&quot;,&quot;age&quot;
-&quot;Ada&quot;,&quot;London&quot;,36
-&quot;Grace, B.&quot;,&quot;New York&quot;,85</code></pre>
+        </section>
+
+        <section class="wrap prose">
+          <h2>Three things that go wrong</h2>
+          <ul>
+            <li>
+              <strong>Very long numbers change in JavaScript.</strong> An ID of <code>12345678901234567890</code> came out of the
+              Node.js script as <code>12345678901234567000</code>. Python and jq 1.7 kept every digit.
+            </li>
+            <li>
+              <strong>Letters such as é or ş look broken in Excel.</strong> Tick "Excel will open the file" above. The script then
+              starts the file with a byte order mark, which tells Excel that the text is UTF-8.
+            </li>
+            <li>
+              <strong>A cell that starts with = runs as a formula.</strong> If the JSON holds text that strangers typed, do not open
+              the CSV in Excel without checking it.
+            </li>
+          </ul>
+        </section>
+
+        <section class="wrap prose">
+          <h2>FAQ</h2>
+          <h3>How do I convert a JSON file to CSV without uploading it?</h3>
           <p>
-            Keys that appear only in later records are dropped by this command, and nested values make
-            <code>@csv</code> fail. For uneven or nested data, one of the two methods above is less work.
+            Run a script on your own computer, like the one above, or use the
+            <a href="/vue3-json-to-excel/json-to-csv/">JSON to CSV converter</a>, which works inside the browser.
+          </p>
+          <h3>What happens to nested JSON in a CSV file?</h3>
+          <p>
+            CSV has one table and no levels. The scripts turn <code>{"customer": {"name": "Ada"}}</code> into a column called
+            <code>customer.name</code>, join simple lists with a semicolon and keep lists of objects as JSON text in one cell. To get
+            a row for each item of a list, see <a href="/vue3-json-to-excel/blog/nested-json-to-excel/">three layouts for nested JSON</a>.
           </p>
         </section>
       </article>
@@ -214,5 +267,6 @@ Bob,</code></pre>
         <p>Made by <a href="https://halit.org">Halit Sever</a>. Spreadsheets are written by <a href="https://sheetjs.com">SheetJS</a>.</p>
       </div>
     </footer>
+    <script type="module" src="/csv-script.js"></script>
   </body>
 </html>
